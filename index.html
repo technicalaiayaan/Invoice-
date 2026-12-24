@@ -15,6 +15,7 @@
       margin: 0;
       padding: 0;
       background: #02080d;
+      color: #e9f9ff;
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
     }
 
@@ -23,19 +24,20 @@
       top: 0;
       z-index: 30;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       padding: 10px 16px;
-      background: rgba(4, 15, 24, 0.95);
+      background: rgba(4, 15, 24, 0.96);
       border-bottom: 1px solid rgba(34, 227, 255, 0.45);
-      color: #dff7ff;
       font-size: 13px;
     }
 
     .toolbar-actions {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -59,100 +61,199 @@
       padding: 14px 0 36px;
     }
 
-    /* Exact image aspect ratio (1000002223.png) scaled to full A4 edge-to-edge */
-    .invoice-canvas {
+    .invoice-sheet {
       position: relative;
       width: 210mm;
       height: 297mm;
       overflow: hidden;
       background: #040d14;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
 
-    .bg-template {
+    .bg-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: fill;
       pointer-events: none;
-      user-select: none;
+      z-index: 0;
     }
 
-    /* Editable overlays positioned over the artwork */
-    .field {
+    .layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Header */
+    .header {
       position: absolute;
-      color: #eefaff;
+      left: 3.8%;
+      top: 3.4%;
+      width: 92.4%;
+      height: 14.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(34, 227, 255, 0.5));
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border: 2px solid #22e3ff;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 28px;
+      color: #22e3ff;
+      background: rgba(8, 38, 56, 0.9);
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 40px;
+      line-height: 0.95;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 2px;
+      color: #dff4ff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .brand-sub {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #c8ecff;
+      margin-top: 3px;
+    }
+
+    .brand-tag {
+      font-size: 9.5px;
+      letter-spacing: 1.6px;
+      color: #36e8ff;
+      margin-top: 3px;
+      border-top: 1px solid rgba(54, 232, 255, 0.45);
+      padding-top: 2px;
+    }
+
+    .invoice-title {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #d7f2ff;
+      text-shadow: 0 0 16px rgba(34, 227, 255, 0.35);
+    }
+
+    /* Editable fields */
+    [contenteditable="true"] {
       outline: none;
-      background: transparent;
-      border: none;
-      line-height: 1.38;
     }
 
-    .preview-off .field:hover,
-    .preview-off .field:focus {
-      background: rgba(4, 22, 34, 0.72);
-      box-shadow: 0 0 0 1px rgba(34, 227, 255, 0.75);
+    .preview-off [contenteditable="true"]:hover,
+    .preview-off [contenteditable="true"]:focus {
+      background: rgba(34, 227, 255, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(34, 227, 255, 0.7);
     }
 
-    /* BILL TO text block */
+    /* BILL TO & INVOICE INFO */
+    .box-heading {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      color: #36e8ff;
+      margin: 0 0 7px;
+      text-transform: uppercase;
+    }
+
     .bill-to {
+      position: absolute;
       left: 7.4%;
-      top: 27.6%;
-      width: 38%;
-      font-size: 11.4pt;
+      top: 24.4%;
+      width: 38.5%;
+      font-size: 11.3pt;
+      line-height: 1.44;
     }
 
-    /* INVOICE INFO text block */
     .invoice-info {
-      left: 59.8%;
-      top: 27.6%;
-      width: 33%;
-      font-size: 11.4pt;
+      position: absolute;
+      left: 59.5%;
+      top: 24.4%;
+      width: 33.5%;
+      font-size: 11.3pt;
+      line-height: 1.44;
     }
 
-    .line-row {
-      margin-bottom: 2.2px;
+    .kv {
+      display: flex;
+      gap: 6px;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    /* Table rows aligned with the 5 rows in 1000002223.png */
-    .grid-rows {
+    .kv-lbl {
+      color: #b7e5f8;
+    }
+
+    /* Table rows aligned with SVG HUD table */
+    .table-wrap {
       position: absolute;
-      left: 7.3%;
-      top: 45.6%;
-      width: 85.4%;
-      height: 24.4%;
+      left: 7.2%;
+      top: 41.8%;
+      width: 85.6%;
+      height: 32.6%;
       display: grid;
-      grid-template-rows: repeat(5, 1fr);
+      grid-template-rows: 13.5% repeat(5, 14.3%) 15%;
     }
 
-    .inv-row {
+    .t-head, .t-row, .t-foot {
       display: grid;
-      grid-template-columns: 7.8% 58.6% 9.2% 11.2% 13.2%;
+      grid-template-columns: 9.2% 55.6% 9.2% 11.2% 14.8%;
       align-items: center;
-      font-size: 11.4pt;
     }
 
-    .cell-sno {
-      text-align: center;
-      color: #d7f2ff;
+    .t-head {
+      font-size: 11pt;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: #e6f8ff;
+      text-transform: uppercase;
     }
 
-    .cell-desc {
-      padding-left: 10px;
-      color: #eefaff;
+    .t-row, .t-foot {
+      font-size: 11.2pt;
     }
 
-    .cell-num {
-      text-align: center;
-      color: #eefaff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cell-total {
+    .c-center { text-align: center; }
+    .c-left { text-align: left; padding-left: 10px; }
+    .c-right { text-align: right; padding-right: 10px; font-variant-numeric: tabular-nums; }
+    .c-total {
       text-align: right;
       padding-right: 10px;
       color: #36e8ff;
@@ -160,35 +261,108 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .grand-total {
-      left: 80.5%;
-      top: 70.6%;
-      width: 11.8%;
-      height: 3.8%;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 10px;
-      font-size: 12.6pt;
+    .foot-lbl {
+      grid-column: 1 / 5;
+      text-align: right;
+      padding-right: 14px;
       font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #e6f8ff;
+    }
+
+    .foot-val {
+      text-align: right;
+      padding-right: 10px;
+      font-size: 12.2pt;
+      font-weight: 900;
       color: #36e8ff;
     }
 
-    /* Optional QR override if you want live ./aps-website-qr.png instead of baked QR */
-    .qr-overlay {
+    /* Bottom QR & Terms */
+    .qr-box {
       position: absolute;
-      left: 18.4%;
-      top: 79.3%;
-      width: 16.4%;
-      height: 11.6%;
-      object-fit: contain;
-      background: #ffffff;
-      padding: 4px;
-      display: none;
+      left: 15.8%;
+      top: 78.1%;
+      width: 22.4%;
+      height: 16.4%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .qr-overlay.show {
-      display: block;
+    .qr-cap {
+      font-size: 8.6pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #69eeff;
+      text-transform: uppercase;
+    }
+
+    .qr-img-wrap {
+      width: 118px;
+      height: 118px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-fallback {
+      display: none;
+      color: #04131c;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .terms-box {
+      position: absolute;
+      left: 56.2%;
+      top: 79.4%;
+      width: 36.8%;
+      height: 15.2%;
+    }
+
+    .terms-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 9.8pt;
+      line-height: 1.48;
+      color: #dff5ff;
+    }
+
+    .thank-you {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 13pt;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #f0fbff;
+    }
+
+    .footer-text {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.3%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.6pt;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: #e9f9ff;
+      text-transform: uppercase;
     }
 
     @media print {
@@ -214,7 +388,7 @@
         margin: 0 !important;
       }
 
-      .invoice-canvas {
+      .invoice-sheet {
         width: 210mm !important;
         height: 297mm !important;
         box-shadow: none !important;
@@ -225,78 +399,200 @@
 </head>
 <body>
   <div class="toolbar">
-    <span><strong>Ayaan Prime Solutions</strong> — Exact Image Print Mode (<code>invoice-bg.png</code>)</span>
+    <span><strong>Ayaan Prime Solutions</strong> — Self-Contained HUD Invoice (No external BG file required)</span>
     <div class="toolbar-actions">
-      <button class="btn" type="button" onclick="toggleQr()">Toggle Repo QR</button>
       <button class="btn" type="button" onclick="toggleEdit()">Lock / Edit</button>
       <button class="btn primary" type="button" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
 
   <div class="stage">
-    <main class="invoice-canvas preview-off" id="canvas">
-      <img class="bg-template" src="./invoice-bg.png" alt="Invoice Template" />
+    <main class="invoice-sheet preview-off" id="sheet">
+      <!-- Embedded edge-to-edge HUD background -->
+      <svg class="bg-svg" viewBox="0 0 794 1123" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="glowTop" cx="22%" cy="12%" r="48%">
+            <stop offset="0%" stop-color="#1898c8" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#040d14" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#071f2e" />
+            <stop offset="55%" stop-color="#04111b" />
+            <stop offset="100%" stop-color="#020910" />
+          </linearGradient>
+          <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0c364d" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#061926" stop-opacity="0.94" />
+          </linearGradient>
+          <linearGradient id="footGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#072b3f" />
+            <stop offset="50%" stop-color="#12688d" />
+            <stop offset="100%" stop-color="#072b3f" />
+          </linearGradient>
+        </defs>
 
-      <!-- BILL TO -->
-      <div class="field bill-to">
-        <div class="line-row" contenteditable="true">Name: Abhishek Sharma</div>
-        <div class="line-row" contenteditable="true">Mobile: +91 9990848975</div>
-        <div class="line-row" contenteditable="true">Address: D295/146 Bharat Vihar,</div>
-        <div class="line-row" contenteditable="true">Kakrola New Delhi 110078</div>
+        <rect width="794" height="1123" fill="url(#bgGrad)" />
+        <rect width="794" height="1123" fill="url(#glowTop)" />
+
+        <!-- Circuit accents -->
+        <path d="M510 56 H744 L794 106 V275 H718 L684 241 H558" fill="none" stroke="#22e3ff" stroke-opacity="0.35" stroke-width="2" />
+        <path d="M0 785 H58 L104 831 V1055" fill="none" stroke="#22e3ff" stroke-opacity="0.32" stroke-width="2" />
+        <path d="M794 845 H736 L696 885 V1065" fill="none" stroke="#22e3ff" stroke-opacity="0.28" stroke-width="2" />
+
+        <!-- BILL TO HUD box -->
+        <polygon points="76,258 346,258 374,286 374,398 346,426 76,426 48,398 48,286" fill="url(#panelGrad)" stroke="#22e3ff" stroke-width="2.5" />
+        <polygon points="83,266 340,266 365,291 365,393 340,418 83,418 58,393 58,291" fill="none" stroke="#22e3ff" stroke-opacity="0.35" stroke-width="1.2" />
+
+        <!-- INVOICE INFO HUD box -->
+        <polygon points="488,258 718,258 746,286 746,398 718,426 488,426 460,398 460,286" fill="url(#panelGrad)" stroke="#22e3ff" stroke-width="2.5" />
+        <polygon points="495,266 712,266 737,291 737,393 712,418 495,418 470,393 470,291" fill="none" stroke="#22e3ff" stroke-opacity="0.35" stroke-width="1.2" />
+
+        <!-- Main Table HUD box -->
+        <polygon points="76,464 718,464 746,492 746,796 718,835 622,835 604,817 76,817 48,789 48,492" fill="url(#panelGrad)" stroke="#22e3ff" stroke-width="2.5" />
+
+        <!-- Table grid lines -->
+        <g stroke="#22e3ff" stroke-opacity="0.48" stroke-width="1.4">
+          <line x1="48" y1="513" x2="746" y2="513" />
+          <line x1="48" y1="565" x2="746" y2="565" />
+          <line x1="48" y1="617" x2="746" y2="617" />
+          <line x1="48" y1="669" x2="746" y2="669" />
+          <line x1="48" y1="721" x2="746" y2="721" />
+          <line x1="48" y1="773" x2="746" y2="773" />
+          <line x1="121" y1="464" x2="121" y2="817" />
+          <line x1="533" y1="464" x2="533" y2="817" />
+          <line x1="602" y1="464" x2="602" y2="835" />
+          <line x1="685" y1="464" x2="685" y2="835" />
+        </g>
+
+        <!-- QR HUD box -->
+        <polygon points="146,866 286,866 308,888 308,1044 286,1066 146,1066 124,1044 124,888" fill="url(#panelGrad)" stroke="#22e3ff" stroke-width="2.2" />
+
+        <!-- Terms HUD box -->
+        <polygon points="462,882 718,882 744,908 744,1040 718,1066 462,1066 436,1040 436,908" fill="url(#panelGrad)" stroke="#22e3ff" stroke-width="2.2" />
+
+        <!-- Edge-to-edge footer strip -->
+        <rect x="0" y="1086" width="794" height="37" fill="url(#footGrad)" />
+        <line x1="0" y1="1086" x2="794" y2="1086" stroke="#22e3ff" stroke-width="2" />
+      </svg>
+
+      <div class="layer">
+        <!-- Header -->
+        <header class="header">
+          <div class="brand">
+            <div class="logo-wrap">
+              <img src="./aps-invoice-logo.png" alt="APS Logo" onerror="this.style.display='none'; document.getElementById('logoFb').style.display='flex';" />
+              <div class="logo-fallback" id="logoFb">APS</div>
+            </div>
+            <div>
+              <h1 class="brand-name" contenteditable="true">AYAAN</h1>
+              <div class="brand-sub" contenteditable="true">PRIME SOLUTIONS</div>
+              <div class="brand-tag" contenteditable="true">COMPUTER REPAIR &amp; TECH SERVICES · YOUR TRUSTED IT PARTNER</div>
+            </div>
+          </div>
+          <div class="invoice-title" contenteditable="true">INVOICE</div>
+        </header>
+
+        <!-- BILL TO -->
+        <section class="bill-to">
+          <h2 class="box-heading">BILL TO</h2>
+          <div class="kv"><span class="kv-lbl">Name:</span><span contenteditable="true">Abhishek Sharma</span></div>
+          <div class="kv"><span class="kv-lbl">Mobile:</span><span contenteditable="true">+91 9990848975</span></div>
+          <div class="kv"><span class="kv-lbl">Address:</span><span contenteditable="true">D295/146 Bharat Vihar,</span></div>
+          <div class="kv"><span contenteditable="true">Kakrola New Delhi 110078</span></div>
+        </section>
+
+        <!-- INVOICE INFO -->
+        <section class="invoice-info">
+          <h2 class="box-heading">INVOICE INFO</h2>
+          <div class="kv"><span class="kv-lbl">Invoice No:</span><span contenteditable="true">APS-2026-001</span></div>
+          <div class="kv"><span class="kv-lbl">Date:</span><span contenteditable="true">24 Dec 2026</span></div>
+          <div class="kv"><span class="kv-lbl">Due Date:</span><span contenteditable="true">Due on Receipt</span></div>
+          <div class="kv"><span class="kv-lbl">Payment Mode:</span><span contenteditable="true">Cash / UPI</span></div>
+        </section>
+
+        <!-- TABLE -->
+        <section class="table-wrap" id="rows">
+          <div class="t-head">
+            <div class="c-center">S.NO.</div>
+            <div class="c-left">SERVICE / ITEM DESCRIPTION</div>
+            <div class="c-center">QTY</div>
+            <div class="c-center">RATE</div>
+            <div class="c-center">TOTAL</div>
+          </div>
+
+          <div class="t-row">
+            <div class="c-center">1</div>
+            <div class="c-left" contenteditable="true">Laptop Motherboard Repair &amp; Servicing</div>
+            <div class="c-center qty" contenteditable="true" oninput="calc()"></div>
+            <div class="c-center rate" contenteditable="true" oninput="calc()"></div>
+            <div class="c-total line-total"></div>
+          </div>
+
+          <div class="t-row">
+            <div class="c-center">2</div>
+            <div class="c-left" contenteditable="true">Operating System &amp; Software Installation</div>
+            <div class="c-center qty" contenteditable="true" oninput="calc()"></div>
+            <div class="c-center rate" contenteditable="true" oninput="calc()"></div>
+            <div class="c-total line-total"></div>
+          </div>
+
+          <div class="t-row">
+            <div class="c-center">3</div>
+            <div class="c-left" contenteditable="true">SSD Upgrade &amp; Hardware Installation</div>
+            <div class="c-center qty" contenteditable="true" oninput="calc()"></div>
+            <div class="c-center rate" contenteditable="true" oninput="calc()"></div>
+            <div class="c-total line-total"></div>
+          </div>
+
+          <div class="t-row">
+            <div class="c-center">4</div>
+            <div class="c-left" contenteditable="true">Remote IT &amp; Technical Support</div>
+            <div class="c-center qty" contenteditable="true" oninput="calc()"></div>
+            <div class="c-center rate" contenteditable="true" oninput="calc()"></div>
+            <div class="c-total line-total"></div>
+          </div>
+
+          <div class="t-row">
+            <div class="c-center">5</div>
+            <div class="c-left" contenteditable="true">Home Visit Service Charge</div>
+            <div class="c-center qty" contenteditable="true" oninput="calc()"></div>
+            <div class="c-center rate" contenteditable="true" oninput="calc()"></div>
+            <div class="c-total line-total"></div>
+          </div>
+
+          <div class="t-foot">
+            <div class="foot-lbl">TOTAL AMOUNT</div>
+            <div class="foot-val" id="grandTotal"></div>
+          </div>
+        </section>
+
+        <!-- QR -->
+        <section class="qr-box">
+          <div class="qr-cap">SCAN FOR SERVICES &amp; CONTACT</div>
+          <div class="qr-img-wrap">
+            <img src="./aps-website-qr.png" alt="APS QR" onerror="this.style.display='none'; document.getElementById('qrFb').style.display='block';" />
+            <div class="qr-fallback" id="qrFb">APS QR</div>
+          </div>
+          <div class="qr-cap">SCAN TO PAY</div>
+        </section>
+
+        <!-- TERMS -->
+        <section class="terms-box">
+          <h2 class="box-heading">TERMS &amp; CONDITIONS</h2>
+          <ol class="terms-list" contenteditable="true">
+            <li>30 Days warranty on hardware repair.</li>
+            <li>No warranty on software / physical damage.</li>
+            <li>Subject to Delhi jurisdiction only.</li>
+            <li>Please verify items before acceptance.</li>
+          </ol>
+          <div class="thank-you" contenteditable="true">THANK YOU</div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer-text" contenteditable="true">
+          COMPUTER &amp; LAPTOP REPAIR · WINDOWS &amp; SOFTWARE · REMOTE IT SUPPORT
+        </footer>
       </div>
-
-      <!-- INVOICE INFO -->
-      <div class="field invoice-info">
-        <div class="line-row" contenteditable="true">Invoice No: APS-2026-001</div>
-        <div class="line-row" contenteditable="true">Date: 24 Dec 2026</div>
-        <div class="line-row" contenteditable="true">Due Date: Due on Receipt</div>
-        <div class="line-row" contenteditable="true">Payment Mode: Cash / UPI</div>
-      </div>
-
-      <!-- 5 SERVICE ROWS -->
-      <div class="grid-rows" id="rows">
-        <div class="inv-row">
-          <div class="cell-sno">1</div>
-          <div class="field cell-desc" contenteditable="true">Laptop Motherboard Repair &amp; Servicing</div>
-          <div class="field cell-num qty" contenteditable="true" oninput="calc()"></div>
-          <div class="field cell-num rate" contenteditable="true" oninput="calc()"></div>
-          <div class="cell-total line-total"></div>
-        </div>
-        <div class="inv-row">
-          <div class="cell-sno">2</div>
-          <div class="field cell-desc" contenteditable="true">Operating System &amp; Software Installation</div>
-          <div class="field cell-num qty" contenteditable="true" oninput="calc()"></div>
-          <div class="field cell-num rate" contenteditable="true" oninput="calc()"></div>
-          <div class="cell-total line-total"></div>
-        </div>
-        <div class="inv-row">
-          <div class="cell-sno">3</div>
-          <div class="field cell-desc" contenteditable="true">SSD Upgrade &amp; Hardware Installation</div>
-          <div class="field cell-num qty" contenteditable="true" oninput="calc()"></div>
-          <div class="field cell-num rate" contenteditable="true" oninput="calc()"></div>
-          <div class="cell-total line-total"></div>
-        </div>
-        <div class="inv-row">
-          <div class="cell-sno">4</div>
-          <div class="field cell-desc" contenteditable="true">Remote IT &amp; Technical Support</div>
-          <div class="field cell-num qty" contenteditable="true" oninput="calc()"></div>
-          <div class="field cell-num rate" contenteditable="true" oninput="calc()"></div>
-          <div class="cell-total line-total"></div>
-        </div>
-        <div class="inv-row">
-          <div class="cell-sno">5</div>
-          <div class="field cell-desc" contenteditable="true">Home Visit Service Charge</div>
-          <div class="field cell-num qty" contenteditable="true" oninput="calc()"></div>
-          <div class="field cell-num rate" contenteditable="true" oninput="calc()"></div>
-          <div class="cell-total line-total"></div>
-        </div>
-      </div>
-
-      <!-- TOTAL AMOUNT -->
-      <div class="field grand-total" id="grandTotal"></div>
-
-      <!-- Optional live QR overlay -->
-      <img class="qr-overlay" id="qrOverlay" src="./aps-website-qr.png" alt="APS QR" />
     </main>
   </div>
 
@@ -307,36 +603,32 @@
     }
 
     function calc() {
-      let total = 0;
+      let sum = 0;
       let any = false;
-      document.querySelectorAll("#rows .inv-row").forEach(row => {
+      document.querySelectorAll("#rows .t-row").forEach(row => {
         const q = num(row.querySelector(".qty").textContent);
         const r = num(row.querySelector(".rate").textContent);
         const out = row.querySelector(".line-total");
         if (q !== null && r !== null) {
           const val = q * r;
           out.textContent = val.toLocaleString("en-IN");
-          total += val;
+          sum += val;
           any = true;
         } else {
           out.textContent = "";
         }
       });
       document.getElementById("grandTotal").textContent = any
-        ? "₹" + total.toLocaleString("en-IN")
+        ? "₹" + sum.toLocaleString("en-IN")
         : "";
     }
 
     function toggleEdit() {
-      const canvas = document.getElementById("canvas");
-      const locked = canvas.classList.toggle("preview-off");
+      const sheet = document.getElementById("sheet");
+      const editable = sheet.classList.toggle("preview-off");
       document.querySelectorAll("[contenteditable]").forEach(el => {
-        el.contentEditable = locked ? "true" : "false";
+        el.contentEditable = editable ? "true" : "false";
       });
-    }
-
-    function toggleQr() {
-      document.getElementById("qrOverlay").classList.toggle("show");
     }
   </script>
 </body>
