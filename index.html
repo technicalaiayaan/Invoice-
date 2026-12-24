@@ -120,6 +120,12 @@ html,body{
 }
 .bill-to,.inv-info{text-shadow:0 1px 2px rgba(0,0,0,.9)}
 .kv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.website-line{
+  position:absolute;top:195px;left:35px;right:35px;
+  text-align:center;font-size:10.5px;font-weight:700;
+  letter-spacing:.5px;color:#70eaff;
+  text-shadow:0 0 8px rgba(34,227,255,.5);
+}
 .table-layer{
   position:absolute;left:48px;top:432px;width:698px;height:356px;
   display:grid;grid-template-rows:52px repeat(5,52px) 44px;
@@ -168,15 +174,50 @@ html,body{
 }
 .qr-white img{width:100%;height:100%;object-fit:contain}
 .terms-area{
-  position:absolute;left:454px;top:808px;width:282px;height:192px;
+  position:absolute;left:454px;top:803px;width:282px;height:204px;
 }
-.terms-area .box-title{text-align:center;font-size:18px;margin-bottom:6px}
+.terms-area .box-title{text-align:center;font-size:15px;margin-bottom:4px}
+.payment-summary{
+  margin:0 0 5px;
+  padding-bottom:4px;
+  border-bottom:1px solid rgba(50,232,255,.35);
+}
+.summary-title{
+  text-align:center;font-size:13px;font-weight:900;
+  letter-spacing:1px;color:#46ecff;margin-bottom:3px;
+  text-shadow:0 0 6px rgba(34,227,255,.5);
+}
+.sum-row{
+  display:flex;justify-content:space-between;align-items:center;
+  min-height:15px;font-size:12.2px;line-height:15px;
+  color:#e9f9ff;text-shadow:0 1px 2px #000;
+}
+.sum-value{
+  font-weight:800;color:#8cefff;
+  font-variant-numeric:tabular-nums;text-align:right;
+}
+.sum-row.grand .sum-label,
+.sum-row.grand .sum-value{
+  color:#46ecff;font-weight:900;
+}
+.sum-row.balance .sum-label,
+.sum-row.balance .sum-value{
+  color:#ffffff;font-weight:900;
+}
+.sum-row.status .sum-value{
+  letter-spacing:.6px;color:#46ecff;
+}
+.terms-heading{
+  text-align:center;font-size:13px;font-weight:900;
+  letter-spacing:1px;color:#46ecff;margin:3px 0;
+  text-shadow:0 0 5px rgba(70,236,255,.5),0 2px 3px #000;
+}
 .terms-list{
-  margin:0;padding-left:18px;font-size:12.2px;
-  line-height:1.48;color:#e4f7ff;text-shadow:0 1px 2px #000;
+  margin:0;padding-left:17px;font-size:10.2px;
+  line-height:1.2;color:#e4f7ff;text-shadow:0 1px 2px #000;
 }
 .thanks{
-  margin-top:8px;text-align:center;font-size:20px;
+  margin-top:4px;text-align:center;font-size:17px;
   font-weight:900;letter-spacing:2px;color:#f2fbff;
   text-shadow:0 2px 2px #000,0 0 12px rgba(34,227,255,.55);
 }
@@ -189,10 +230,7 @@ html,body{
 
 /* MOBILE + DESKTOP RESPONSIVE SCALING */
 @media screen and (max-width:793px){
-  .stage{
-    overflow-x:hidden;
-    padding:10px 0 24px;
-  }
+  .stage{overflow-x:hidden;padding:10px 0 24px}
 }
 
 @media print{
@@ -202,8 +240,7 @@ html,body{
   .stage{padding:0!important;margin:0!important;overflow:visible!important}
   .sheet{
     width:210mm!important;height:280mm!important;
-    zoom:1!important;
-    box-shadow:none!important;border:none!important;
+    zoom:1!important;box-shadow:none!important;border:none!important;
   }
   .sheet::before{display:none!important}
 }
@@ -310,12 +347,16 @@ html,body{
 <div class="inv-label" contenteditable="true">INVOICE</div>
 </header>
 
+<div class="website-line">
+WEBSITE: technicalaiayaan.github.io/My-online-store-/
+</div>
+
 <section class="bill-to">
 <h2 class="box-title">BILL TO</h2>
-<div class="kv" contenteditable="true">Name: Customer Name</div>
-<div class="kv" contenteditable="true">Mobile: Customer Mobile</div>
-<div class="kv" contenteditable="true">Address: Customer Address</div>
-<div class="kv" contenteditable="true">City / PIN Code</div>
+<div class="kv" contenteditable="true">Name: Abhishek Sharma</div>
+<div class="kv" contenteditable="true">Mobile: 9990848975</div>
+<div class="kv" contenteditable="true">Address: D 295/46 Bharat Vihar</div>
+<div class="kv" contenteditable="true">Kakrola, New Delhi - 110078</div>
 </section>
 
 <section class="inv-info">
@@ -337,43 +378,44 @@ html,body{
 
 <div class="t-row">
 <div class="center">1</div>
-<div class="left" contenteditable="true">Laptop Motherboard Repair &amp; Servicing</div>
+<div class="left" contenteditable="true"></div>
 <div class="center qty" contenteditable="true" oninput="calc()"></div>
 <div class="center rate" contenteditable="true" oninput="calc()"></div>
 <div class="total-cell line-total"></div>
 </div>
 <div class="t-row">
 <div class="center">2</div>
-<div class="left" contenteditable="true">Operating System &amp; Software Installation</div>
+<div class="left" contenteditable="true"></div>
 <div class="center qty" contenteditable="true" oninput="calc()"></div>
 <div class="center rate" contenteditable="true" oninput="calc()"></div>
 <div class="total-cell line-total"></div>
 </div>
 <div class="t-row">
 <div class="center">3</div>
-<div class="left" contenteditable="true">SSD Upgrade &amp; Hardware Installation</div>
+<div class="left" contenteditable="true"></div>
 <div class="center qty" contenteditable="true" oninput="calc()"></div>
 <div class="center rate" contenteditable="true" oninput="calc()"></div>
 <div class="total-cell line-total"></div>
 </div>
 <div class="t-row">
 <div class="center">4</div>
-<div class="left" contenteditable="true">Remote IT &amp; Technical Support</div>
+<div class="left" contenteditable="true"></div>
 <div class="center qty" contenteditable="true" oninput="calc()"></div>
 <div class="center rate" contenteditable="true" oninput="calc()"></div>
 <div class="total-cell line-total"></div>
 </div>
 <div class="t-row">
 <div class="center">5</div>
-<div class="left" contenteditable="true">Home Visit Service Charge</div>
+<div class="left" contenteditable="true"></div>
 <div class="center qty" contenteditable="true" oninput="calc()"></div>
 <div class="center rate" contenteditable="true" oninput="calc()"></div>
 <div class="total-cell line-total"></div>
 </div>
+
 <div class="foot-row">
-<div class="foot-lbl">TOTAL AMOUNT</div>
+<div class="foot-lbl">SUBTOTAL</div>
 <div></div>
-<div class="foot-val" id="grandTotal"></div>
+<div class="foot-val" id="subtotalValue"></div>
 </div>
 </section>
 
@@ -386,7 +428,37 @@ html,body{
 </section>
 
 <section class="terms-area">
-<h2 class="box-title">TERMS &amp; CONDITIONS</h2>
+
+<div class="payment-summary">
+<div class="summary-title">PAYMENT SUMMARY</div>
+
+<div class="sum-row">
+<span class="sum-label">Discount</span>
+<span class="sum-value" id="discountDisplay">₹0</span>
+</div>
+
+<div class="sum-row grand">
+<span class="sum-label">GRAND TOTAL</span>
+<span class="sum-value" id="grandTotal"></span>
+</div>
+
+<div class="sum-row">
+<span class="sum-label">Amount Received</span>
+<span class="sum-value" id="receivedDisplay">₹0</span>
+</div>
+
+<div class="sum-row balance">
+<span class="sum-label">BALANCE DUE</span>
+<span class="sum-value" id="balanceDue"></span>
+</div>
+
+<div class="sum-row status">
+<span class="sum-label">Payment Status</span>
+<span class="sum-value" id="paymentStatus">—</span>
+</div>
+</div>
+
+<div class="terms-heading">TERMS &amp; CONDITIONS</div>
 <ol class="terms-list" contenteditable="true">
 <li>30 Days warranty on hardware repair.</li>
 <li>No warranty on software / physical damage.</li>
@@ -405,37 +477,32 @@ COMPUTER &amp; LAPTOP REPAIR · WINDOWS &amp; SOFTWARE · REMOTE IT SUPPORT
 
 <script>
 const sheet=document.getElementById("sheet");
-const STORAGE_KEY="APS_INVOICE_SAVED_V2";
+const STORAGE_KEY="APS_INVOICE_SAVED_V3";
 const originalHTML=sheet.innerHTML;
 
-// Responsive scaling: original design remains unchanged
 function fitInvoiceToScreen(){
   if(window.matchMedia("print").matches){
     sheet.style.zoom="1";
     return;
   }
-
   const screenWidth=document.documentElement.clientWidth;
   const scale=Math.min(1,screenWidth/794);
-
   sheet.style.zoom=String(scale);
 }
 
 window.addEventListener("resize",fitInvoiceToScreen,{passive:true});
 window.addEventListener("orientationchange",fitInvoiceToScreen);
-window.addEventListener("beforeprint",()=>{
-  sheet.style.zoom="1";
-});
+window.addEventListener("beforeprint",()=>{sheet.style.zoom="1"});
 window.addEventListener("afterprint",fitInvoiceToScreen);
 
-// Whitelist: only invoice/customer fields can be edited
 function editableFields(){
   return sheet.querySelectorAll(
     ".bill-to .kv, " +
     ".inv-info .kv, " +
     "#tableRows .t-row:not(.t-head):not(.foot-row) .left, " +
     "#tableRows .t-row:not(.t-head):not(.foot-row) .qty, " +
-    "#tableRows .t-row:not(.t-head):not(.foot-row) .rate"
+    "#tableRows .t-row:not(.t-head):not(.foot-row) .rate, " +
+    ".discount-input, .received-input"
   );
 }
 
@@ -453,34 +520,75 @@ function setEditMode(enabled){
 
 function num(value){
   const cleaned=String(value||"").replace(/,/g,"").replace(/[^0-9.-]/g,"");
-  if(cleaned.trim()==="") return null;
+  if(cleaned.trim()==="")return null;
   const n=Number(cleaned);
   return Number.isFinite(n)&&n>=0?n:null;
 }
 
 function money(value){
-  return "₹"+Number(value).toLocaleString("en-IN",{maximumFractionDigits:2});
+  return "₹"+Number(value).toLocaleString("en-IN",{
+    minimumFractionDigits:0,
+    maximumFractionDigits:2
+  });
 }
 
 function calc(){
-  let sum=0;
+  let subtotal=0;
 
-  document.querySelectorAll("#tableRows .t-row:not(.t-head):not(.foot-row)").forEach(row=>{
+  document.querySelectorAll(
+    "#tableRows .t-row:not(.t-head):not(.foot-row)"
+  ).forEach(row=>{
     const q=num(row.querySelector(".qty").textContent);
     const r=num(row.querySelector(".rate").textContent);
     const out=row.querySelector(".line-total");
 
     if(q!==null&&r!==null){
-      const val=q*r;
-      out.textContent=money(val);
-      sum+=val;
+      const value=q*r;
+      out.textContent=money(value);
+      subtotal+=value;
     }else{
       out.textContent="";
     }
   });
 
-  document.getElementById("grandTotal").textContent=sum>0?money(sum):"";
-  return sum;
+  const discountElement=document.querySelector(".discount-input");
+  const receivedElement=document.querySelector(".received-input");
+
+  const discountEntered=discountElement?num(discountElement.textContent):0;
+  const receivedEntered=receivedElement?num(receivedElement.textContent):0;
+
+  const discount=Math.min(discountEntered||0,subtotal);
+  const grandTotal=Math.max(0,subtotal-discount);
+  const received=receivedEntered||0;
+  const balance=Math.max(0,grandTotal-received);
+
+  document.getElementById("subtotalValue").textContent=
+    subtotal>0?money(subtotal):"";
+
+  document.getElementById("discountDisplay").textContent=money(discount);
+
+  document.getElementById("grandTotal").textContent=
+    subtotal>0?money(grandTotal):"";
+
+  document.getElementById("receivedDisplay").textContent=money(received);
+
+  document.getElementById("balanceDue").textContent=
+    subtotal>0?money(balance):"";
+
+  let status="—";
+  if(subtotal>0){
+    if(received>=grandTotal){
+      status="PAID";
+    }else if(received>0){
+      status="PARTIALLY PAID";
+    }else{
+      status="UNPAID";
+    }
+  }
+
+  document.getElementById("paymentStatus").textContent=status;
+
+  return subtotal;
 }
 
 function toggleEdit(){
@@ -544,7 +652,6 @@ function loadInvoice(){
   if(!confirm("Load this saved invoice? Current unsaved changes will be replaced."))return;
 
   sheet.innerHTML=saved[index].html;
-
   setEditMode(false);
   calc();
   fitInvoiceToScreen();
@@ -556,7 +663,6 @@ function newInvoice(){
   if(!confirm("Start a new invoice? Unsaved changes will be lost."))return;
 
   sheet.innerHTML=originalHTML;
-
   setEditMode(false);
   calc();
   fitInvoiceToScreen();
@@ -577,9 +683,7 @@ async function downloadFullBleedPng(button){
   button.disabled=true;
 
   try{
-    // Export at original size, not mobile scaled size
     sheet.style.zoom="1";
-
     await new Promise(resolve=>requestAnimationFrame(resolve));
 
     const canvas=await html2canvas(sheet,{
@@ -609,7 +713,6 @@ async function downloadFullBleedPng(button){
   }
 }
 
-// Initial state: invoice locked
 setEditMode(false);
 calc();
 fitInvoiceToScreen();
