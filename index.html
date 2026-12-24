@@ -11,6 +11,7 @@
 :root{
 --bg:#071426;
 --panel:#0d2038;
+--panel2:#102a45;
 --line:#24415f;
 --cyan:#00c8f0;
 --teal:#176b87;
@@ -18,109 +19,151 @@
 --muted:#a9bfd2;
 }
 *{box-sizing:border-box}
+
 body{
 margin:0;
+padding:20px;
 background:linear-gradient(140deg,#050b16,#0b1d34);
 color:var(--text);
-font:bold 15px Arial,sans-serif;
-padding:18px;
+font:bold 14px Arial,sans-serif;
 }
-.wrap{max-width:900px;margin:auto}
+.wrap{max-width:950px;margin:auto}
 
-/* Company Header */
+/* Header */
+.top-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+padding:12px 5px 20px;
+border-bottom:2px solid var(--cyan);
+}
 .brand{
-text-align:center;
-padding:0 8px 20px;
-margin-top:-12px;
+display:flex;
+align-items:center;
+gap:14px;
 }
 .brand img{
-width:150px;
-height:150px;
+width:85px;
+height:85px;
 object-fit:contain;
-display:block;
-margin:0 auto 12px;
 }
 .brand h1{
-font-size:23px;
-margin:8px 0 4px;
+font-size:21px;
+margin:0 0 7px;
 font-weight:900;
-letter-spacing:.5px;
+letter-spacing:.6px;
 }
 .brand p{
 color:var(--muted);
 margin:0;
+font-size:12px;
 font-weight:800;
 }
+.invoice-heading{
+font-size:30px;
+font-weight:900;
+letter-spacing:2px;
+color:var(--cyan);
+text-shadow:0 0 15px #00c8f055;
+}
 
+/* Panels */
 .panel{
-background:var(--panel);
+background:linear-gradient(145deg,#102741,#0b1d32);
 border:1px solid var(--line);
-border-radius:14px;
-padding:18px;
-margin:14px 0;
-box-shadow:0 8px 24px #0003;
+border-radius:13px;
+padding:17px;
+margin:15px 0;
+box-shadow:0 7px 22px #0004;
 }
 h2{
-font-size:17px;
+font-size:15px;
 color:var(--cyan);
-margin:0 0 14px;
+margin:0 0 15px;
 font-weight:900;
+letter-spacing:.5px;
+text-transform:uppercase;
 }
 .grid{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
+gap:13px;
 }
 label{
 display:block;
-font-size:13px;
+font-size:12px;
 color:var(--muted);
-margin-bottom:6px;
+margin-bottom:7px;
 font-weight:900;
 }
 input,textarea,select{
 width:100%;
 padding:11px;
-border-radius:8px;
-border:1px solid var(--line);
+border-radius:7px;
+border:1px solid #31516f;
 background:#071426;
 color:var(--text);
-font:bold 15px Arial,sans-serif;
+font:bold 14px Arial,sans-serif;
 }
 input::placeholder,textarea::placeholder{
-color:#91a8bd;
-font-weight:700;
+color:#829ab0;
 }
-textarea{min-height:70px;resize:vertical}
+textarea{min-height:65px;resize:vertical}
 
-/* Items */
-.line{
+/* Header information */
+.info-grid{
 display:grid;
-grid-template-columns:minmax(0,1fr) 65px 100px 105px 38px;
-gap:8px;
+grid-template-columns:1.2fr .8fr;
+gap:14px;
+}
+.info-grid .panel{margin:15px 0}
+
+/* Items Table */
+.table-head,.line{
+display:grid;
+grid-template-columns:42px minmax(0,1fr) 65px 105px 115px 35px;
+gap:7px;
+align-items:center;
+}
+.table-head{
+background:#123452;
+color:var(--cyan);
+padding:12px 7px;
+border-radius:7px;
+font-size:11px;
+font-weight:900;
+text-align:center;
+}
+.line{
 margin:9px 0;
-align-items:end;
+}
+.line input{
+padding:10px 6px;
+font-size:13px;
+min-width:0;
+}
+.line .serial{
+text-align:center;
+color:var(--cyan);
 font-weight:900;
 }
-.line label{font-size:11px;font-weight:900}
-.line button{height:40px}
 .itemAmount{
-height:40px;
+min-height:39px;
 display:flex;
 align-items:center;
-padding:0 7px;
+justify-content:center;
+padding:5px;
+background:#102e49;
 border:1px solid var(--line);
-border-radius:8px;
-background:#102a45;
-color:#eef7ff;
-font-size:13px;
+border-radius:7px;
+font-size:12px;
 font-weight:900;
 white-space:nowrap;
-overflow:hidden;
 }
 button{
 border:0;
-border-radius:8px;
+border-radius:7px;
 padding:11px 15px;
 background:var(--cyan);
 color:#041321;
@@ -132,168 +175,236 @@ button.secondary{
 background:#173652;
 color:var(--text);
 border:1px solid var(--line);
-font-weight:900;
 }
 button.danger{
-background:#5b2532;
+background:#642b3a;
 color:white;
-font-weight:900;
+padding:8px;
 }
-.actions{display:flex;flex-wrap:wrap;gap:9px}
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+margin-top:12px;
+}
 
-/* Summary */
+/* Totals */
 .totals{
-max-width:390px;
-margin-left:auto;
-margin-top:15px;
-padding:12px 15px;
+max-width:400px;
+margin:15px 0 0 auto;
+padding:13px 16px;
+background:#071a2e;
 border:1px solid var(--line);
 border-radius:10px;
-background:#081a2e;
 }
 .totalrow{
 display:flex;
 justify-content:space-between;
 gap:12px;
-padding:8px 0;
-border-bottom:1px solid var(--line);
+padding:9px 0;
+border-bottom:1px solid #24415f;
 font-weight:900;
 }
-.totalrow strong{font-weight:900}
 .totalrow.grand{
 font-size:20px;
 color:var(--cyan);
-border-top:1px solid var(--line);
-margin-top:5px;
-padding-top:12px;
+padding-top:13px;
 }
 .totalrow.balance{
 color:#5de0c1;
-border-bottom:0;
+border:0;
+font-size:16px;
+}
+.totalrow strong{font-weight:900}
+
+/* QR and Terms */
+.bottom-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin:15px 0;
+}
+.bottom-card{
+background:#0d2038;
+border:1px solid var(--line);
+border-radius:12px;
+padding:16px;
+}
+.bottom-card h2{margin-bottom:12px}
+.qr-content{
+display:flex;
+align-items:center;
+gap:14px;
+}
+.qr-content img{
+width:110px;
+height:110px;
+object-fit:contain;
+background:white;
+padding:6px;
+border-radius:7px;
+}
+.qr-text{
+font-size:12px;
+line-height:1.6;
+color:var(--muted);
+font-weight:800;
+}
+.qr-text strong{
+display:block;
+font-size:13px;
+color:var(--cyan);
+margin-bottom:5px;
+}
+.terms{
+font-size:12px;
+line-height:1.8;
+color:var(--muted);
+font-weight:800;
+}
+.thankyou{
+text-align:center;
+padding:16px;
+border-top:1px solid var(--line);
+margin-top:12px;
+color:var(--cyan);
+font-size:16px;
+font-weight:900;
 }
 .small{
 font-size:12px;
 color:var(--muted);
-line-height:1.5;
+line-height:1.6;
 font-weight:800;
 }
-#savedList button{margin:4px}
-footer{font-weight:900}
+footer{
+text-align:center;
+color:var(--muted);
+padding:12px;
+font-size:11px;
+}
 
 /* Mobile */
 @media(max-width:600px){
-body{padding:10px}
+body{padding:9px}
+.top-header{gap:7px;padding:8px 2px 15px}
+.brand{gap:8px}
+.brand img{width:57px;height:57px}
+.brand h1{font-size:14px}
+.brand p{font-size:9px}
+.invoice-heading{font-size:21px}
+.panel{padding:12px;margin:11px 0}
+.info-grid{grid-template-columns:1fr}
+.info-grid .panel{margin:10px 0}
 .grid{grid-template-columns:1fr}
-.line{
-grid-template-columns:minmax(0,1fr) 48px 75px 78px 30px;
-gap:4px;
+.table-head,.line{
+grid-template-columns:23px minmax(0,1fr) 36px 58px 67px 23px;
+gap:3px;
 }
-.line input{
-padding:8px 5px;
-font-size:12px;
-font-weight:900;
-}
-.line label{font-size:10px}
-.itemAmount{
-font-size:11px;
-padding:0 3px;
-}
-.line button{padding:5px}
-.panel{padding:13px}
-.brand img{width:125px;height:125px}
-.brand h1{font-size:21px}
+.table-head{font-size:8px;padding:9px 2px}
+.line input{font-size:10px;padding:8px 3px}
+.line .serial{font-size:10px}
+.itemAmount{font-size:9px;padding:3px;min-height:34px}
+.line button{padding:5px;font-size:12px}
+.bottom-grid{grid-template-columns:1fr;gap:10px}
+.bottom-card{padding:12px}
+.qr-content img{width:100px;height:100px}
+.qr-text{font-size:11px}
+.totals{max-width:100%}
 }
 
-/* A4 Print */
+/* A4 PRINT */
 @media print{
-@page{size:A4;margin:10mm}
+@page{size:A4;margin:9mm}
 body{
 background:white!important;
 color:#111!important;
 padding:0!important;
-font-weight:900;
-font-size:11px;
+font-size:10px;
+-webkit-print-color-adjust:exact;
+print-color-adjust:exact;
 }
 .wrap{max-width:100%!important}
 .no-print{display:none!important}
-.brand{
-padding:0 0 7px!important;
-margin-top:0!important;
+.top-header{
+padding:0 0 8px!important;
+border-bottom:2px solid #07536b!important;
 }
-.brand img{
-width:65px!important;
-height:65px!important;
-margin:0 auto 4px!important;
-}
-.brand h1{
-font-size:19px!important;
-margin:2px 0!important;
-color:#102b50!important;
-font-weight:900!important;
-}
-.brand p{color:#333!important;font-weight:800!important}
+.brand img{width:58px!important;height:58px!important}
+.brand h1{font-size:17px!important;color:#102b50!important}
+.brand p{color:#333!important}
+.invoice-heading{font-size:24px!important;color:#07536b!important;text-shadow:none}
 .panel{
+background:white!important;
+color:#111!important;
+border:1px solid #cbd9e2!important;
 box-shadow:none!important;
-border:1px solid #d5e1e8!important;
-background:white!important;
-color:#111!important;
-padding:8px!important;
-margin:5px 0!important;
+padding:9px!important;
+margin:6px 0!important;
+break-inside:avoid;
 }
-h2{
-color:#07536b!important;
-font-size:13px!important;
-margin:0 0 7px!important;
-font-weight:900!important;
-}
-.grid{gap:6px!important}
-label{color:#333!important;font-weight:900!important}
+.info-grid{grid-template-columns:1.2fr .8fr!important;gap:8px!important}
+.info-grid .panel{margin:6px 0!important}
+h2{font-size:11px!important;color:#07536b!important;margin-bottom:8px!important}
+label{color:#333!important;font-size:9px!important}
 input,textarea,select{
-border:0!important;
 background:white!important;
 color:#111!important;
+border:0!important;
 padding:3px!important;
-font-size:10px!important;
+font-size:9px!important;
 font-weight:900!important;
 }
-textarea{min-height:25px!important}
-.line{
-margin:4px 0!important;
-gap:5px!important;
+textarea{min-height:20px!important}
+.table-head{
+background:#eaf4f8!important;
+color:#07536b!important;
 }
-.line label{font-weight:900!important}
-.line input{font-weight:900!important}
+.line{margin:4px 0!important}
+.line input{font-size:9px!important}
+.line .serial{color:#07536b!important}
 .itemAmount{
 background:#edf5f8!important;
 color:#111!important;
 border:1px solid #d5e1e8!important;
-font-size:10px!important;
+font-size:9px!important;
 }
 .totals{
 background:white!important;
-border:1px solid #d5e1e8!important;
-padding:8px 12px!important;
+border:1px solid #cbd9e2!important;
+padding:7px 10px!important;
 }
 .totalrow{
-border-color:#ddd!important;
 color:#111!important;
-font-weight:900!important;
+border-color:#ddd!important;
 padding:5px 0!important;
 }
-.totalrow strong{font-weight:900!important}
-.totalrow.grand{
-color:#07536b!important;
-font-size:17px!important;
-font-weight:900!important;
-}
+.totalrow.grand{color:#07536b!important;font-size:15px!important}
 .totalrow.balance{color:#07536b!important}
-.small{color:#333!important;font-weight:800!important}
-footer{
-color:#222!important;
-font-weight:900!important;
-padding:5px!important;
+.bottom-grid{
+grid-template-columns:1fr 1fr!important;
+gap:8px!important;
+break-inside:avoid;
 }
-#invoiceNo{font-weight:900!important}
+.bottom-card{
+background:white!important;
+border:1px solid #cbd9e2!important;
+padding:9px!important;
+}
+.qr-content img{
+width:82px!important;
+height:82px!important;
+border:1px solid #ddd!important;
+}
+.qr-text strong{color:#07536b!important}
+.qr-text,.terms{color:#333!important;font-size:9px!important}
+.thankyou{
+color:#07536b!important;
+border-color:#ddd!important;
+font-size:13px!important;
+padding:8px!important;
+}
+footer{color:#333!important}
 }
 </style>
 </head>
@@ -301,86 +412,48 @@ padding:5px!important;
 <body>
 <div class="wrap">
 
-<header class="brand">
-<img src="aps-invoice-logo.png" alt="Ayaan Prime Solutions logo">
+<!-- COMPANY HEADER -->
+<header class="top-header">
+<div class="brand">
+<img src="aps-invoice-logo.png" alt="APS Logo">
+<div>
 <h1>AYAAN PRIME SOLUTIONS</h1>
 <p>Professional Computer &amp; IT Services</p>
+</div>
+</div>
+<div class="invoice-heading">INVOICE</div>
 </header>
 
-<!-- Invoice Details -->
-<div class="panel">
-<h2>Invoice Details</h2>
-<div class="grid">
-<div>
-<label>Invoice Number</label>
-<input id="invoiceNo" readonly>
-</div>
-<div>
-<label>Invoice Date</label>
-<input id="date" type="date">
-</div>
-</div>
-</div>
+<!-- CUSTOMER AND INVOICE INFO -->
+<div class="info-grid">
 
-<!-- Customer Details -->
 <div class="panel">
-<h2>Customer Details</h2>
-<div class="grid">
+<h2>01 / BILL TO</h2>
 <div>
 <label>Customer Name *</label>
 <input id="customer" placeholder="Customer full name">
 </div>
-<div>
+<div style="margin-top:10px">
 <label>Mobile Number</label>
 <input id="mobile" inputmode="tel" placeholder="Mobile number">
 </div>
-</div>
-<div style="margin-top:12px">
+<div style="margin-top:10px">
 <label>Address</label>
 <textarea id="address" placeholder="Customer address"></textarea>
 </div>
 </div>
 
-<!-- Services -->
 <div class="panel">
-<h2>Services / Items</h2>
-
-<div class="line" style="color:var(--muted)">
-<div>Description</div>
-<div>Qty</div>
-<div>Rate (₹)</div>
-<div>Amount</div>
-<div></div>
-</div>
-
-<div id="items"></div>
-
-<div class="actions no-print">
-<button id="addItemBtn" type="button" class="secondary">+ Add Item</button>
-</div>
-</div>
-
-<!-- Payment Summary -->
-<div class="panel">
-<h2>Payment &amp; Summary</h2>
-
-<div class="grid">
+<h2>02 / INVOICE INFO</h2>
 <div>
-<label>Discount (₹)</label>
-<input id="discount" type="number" min="0" step="0.01" value="0">
+<label>Invoice Number</label>
+<input id="invoiceNo" readonly>
 </div>
-
-<div>
-<label>GST Rate (%) - Optional</label>
-<input id="gstRate" type="number" min="0" max="100" step="0.01" value="0" placeholder="0">
+<div style="margin-top:10px">
+<label>Invoice Date</label>
+<input id="date" type="date">
 </div>
-
-<div>
-<label>Amount Received (₹)</label>
-<input id="received" type="number" min="0" step="0.01" value="0">
-</div>
-
-<div>
+<div style="margin-top:10px">
 <label>Payment Status</label>
 <select id="status">
 <option>Unpaid</option>
@@ -388,8 +461,7 @@ padding:5px!important;
 <option>Paid</option>
 </select>
 </div>
-
-<div>
+<div style="margin-top:10px">
 <label>Payment Mode</label>
 <select id="mode">
 <option>Not received</option>
@@ -401,47 +473,117 @@ padding:5px!important;
 </div>
 </div>
 
+</div>
+
+<!-- SERVICES TABLE -->
+<div class="panel">
+<h2>03 / SERVICES &amp; ITEMS</h2>
+
+<div class="table-head">
+<div>S.No.</div>
+<div>Description</div>
+<div>Qty</div>
+<div>Rate</div>
+<div>Total</div>
+<div></div>
+</div>
+
+<div id="items"></div>
+
+<div class="actions no-print">
+<button id="addItemBtn" type="button" class="secondary">+ Add Item</button>
+</div>
+</div>
+
+<!-- PAYMENT SUMMARY -->
+<div class="panel">
+<h2>04 / PAYMENT SUMMARY</h2>
+
+<div class="grid">
+<div>
+<label>Discount (₹)</label>
+<input id="discount" type="number" min="0" step="0.01" value="0">
+</div>
+<div>
+<label>GST Rate (%) - Optional</label>
+<input id="gstRate" type="number" min="0" max="100" step="0.01" value="0">
+</div>
+<div>
+<label>Amount Received (₹)</label>
+<input id="received" type="number" min="0" step="0.01" value="0">
+</div>
+</div>
+
 <div class="totals">
 <div class="totalrow">
 <span>Subtotal</span>
 <strong id="subtotal">₹0.00</strong>
 </div>
-
 <div class="totalrow">
 <span>Discount</span>
 <strong id="discountView">- ₹0.00</strong>
 </div>
-
 <div class="totalrow">
 <span>GST</span>
 <strong id="gstView">₹0.00</strong>
 </div>
-
 <div class="totalrow grand">
-<span>Final Total</span>
+<span>FINAL TOTAL</span>
 <strong id="total">₹0.00</strong>
 </div>
-
 <div class="totalrow">
 <span>Amount Received</span>
 <strong id="receivedView">₹0.00</strong>
 </div>
-
 <div class="totalrow balance">
-<span>Balance Due</span>
+<span>BALANCE DUE</span>
 <strong id="balance">₹0.00</strong>
 </div>
 </div>
 
-<div style="margin-top:12px">
+<div style="margin-top:13px">
 <label>Notes / Work Details</label>
 <textarea id="notes" placeholder="Thank you for choosing Ayaan Prime Solutions."></textarea>
 </div>
 </div>
 
-<!-- Actions -->
+<!-- QR AND TERMS -->
+<div class="bottom-grid">
+
+<div class="bottom-card">
+<h2>05 / SCAN TO VISIT OUR WEBSITE</h2>
+<div class="qr-content">
+<img src="aps-website-qr.png" alt="Ayaan Prime Solutions Website QR Code">
+<div class="qr-text">
+<strong>VISIT OUR WEBSITE</strong>
+Scan this QR code to explore Ayaan Prime Solutions and our professional IT services.
+</div>
+</div>
+</div>
+
+<div class="bottom-card">
+<h2>06 / TERMS &amp; CONDITIONS</h2>
+<div class="terms">
+• Please verify invoice details before payment.<br>
+• Keep this invoice for your records.<br>
+• Services are subject to agreed terms.<br>
+• Contact us for any invoice-related queries.
+</div>
+</div>
+
+</div>
+
+<div class="thankyou">
+THANK YOU FOR YOUR BUSINESS!
+</div>
+
+<footer>
+AYAAN PRIME SOLUTIONS · Professional Computer &amp; IT Services
+</footer>
+
+<!-- ACTIONS -->
 <div class="panel no-print">
-<h2>Actions</h2>
+<h2>INVOICE ACTIONS</h2>
 <div class="actions">
 <button id="saveBtn" type="button">Save Invoice</button>
 <button id="printBtn" type="button">Print / Save PDF</button>
@@ -455,15 +597,11 @@ This tool does not sync invoices to the cloud.
 </p>
 </div>
 
-<!-- Saved Invoices -->
+<!-- SAVED INVOICES -->
 <div class="panel no-print">
-<h2>Saved Invoices</h2>
+<h2>SAVED INVOICES</h2>
 <div id="savedList" class="small">No saved invoices yet.</div>
 </div>
-
-<footer class="small" style="text-align:center;padding:12px">
-Ayaan Prime Solutions · Thank you for your business.
-</footer>
 
 </div>
 
@@ -477,7 +615,7 @@ let memoryStore={};
 
 function readStore(key,fallback){
 try{
-const v=window.localStorage.getItem(key);
+const v=localStorage.getItem(key);
 return v===null?fallback:v;
 }catch(e){
 return Object.prototype.hasOwnProperty.call(memoryStore,key)
@@ -488,7 +626,7 @@ return Object.prototype.hasOwnProperty.call(memoryStore,key)
 function writeStore(key,value){
 memoryStore[key]=String(value);
 try{
-window.localStorage.setItem(key,String(value));
+localStorage.setItem(key,String(value));
 return true;
 }catch(e){
 return false;
@@ -501,10 +639,13 @@ writeStore('apsInvoiceSeq',String(n));
 return 'APS-'+new Date().getFullYear()+'-'+String(n).padStart(4,'0');
 }
 
-/* Add Service / Item */
+/* ITEMS */
 function addItem(desc='',qty=1,rate=0){
 const d=document.createElement('div');
 d.className='line item';
+
+const serial=document.createElement('div');
+serial.className='serial';
 
 const a=document.createElement('div');
 const b=document.createElement('div');
@@ -512,21 +653,9 @@ const c=document.createElement('div');
 const amountBox=document.createElement('div');
 const e=document.createElement('div');
 
-const ld=document.createElement('label');
-ld.textContent='Description';
-
-const lq=document.createElement('label');
-lq.textContent='Qty';
-
-const lr=document.createElement('label');
-lr.textContent='Rate (₹)';
-
-const la=document.createElement('label');
-la.textContent='Amount';
-
 const di=document.createElement('input');
 di.className='desc';
-di.placeholder='Service or item';
+di.placeholder='Description';
 di.value=desc;
 
 const qi=document.createElement('input');
@@ -549,36 +678,46 @@ amount.textContent=money(Number(qty)*Number(rate));
 
 const rm=document.createElement('button');
 rm.type='button';
-rm.className='danger';
+rm.className='danger no-print';
 rm.textContent='×';
 rm.setAttribute('aria-label','Remove item');
 
-a.append(ld,di);
-b.append(lq,qi);
-c.append(lr,ri);
-amountBox.append(la,amount);
-e.append(rm);
+a.appendChild(di);
+b.appendChild(qi);
+c.appendChild(ri);
+amountBox.appendChild(amount);
+e.appendChild(rm);
 
-d.append(a,b,c,amountBox,e);
+d.append(serial,a,b,c,amountBox,e);
 
-[di,qi,ri].forEach(x=>x.addEventListener('input',calculate));
+[di,qi,ri].forEach(x=>{
+x.addEventListener('input',calculate);
+});
 
 rm.addEventListener('click',()=>{
 d.remove();
+updateSerial();
 calculate();
 });
 
 $('items').appendChild(d);
+updateSerial();
 calculate();
 }
 
-/* Automatic Calculations */
+function updateSerial(){
+document.querySelectorAll('.item').forEach((r,i)=>{
+r.querySelector('.serial').textContent=i+1;
+});
+}
+
+/* CALCULATIONS */
 function calculate(){
 let sub=0;
 
 document.querySelectorAll('.item').forEach(r=>{
-const qty=Number(r.querySelector('.qty').value)||0;
-const rate=Number(r.querySelector('.rate').value)||0;
+const qty=Math.max(0,Number(r.querySelector('.qty').value)||0);
+const rate=Math.max(0,Number(r.querySelector('.rate').value)||0);
 const amount=qty*rate;
 
 sub+=amount;
@@ -602,7 +741,7 @@ $('receivedView').textContent=money(received);
 $('balance').textContent=money(balance);
 }
 
-/* Invoice Data */
+/* INVOICE DATA */
 function data(){
 return{
 no:$('invoiceNo').value,
@@ -610,13 +749,11 @@ date:$('date').value,
 customer:$('customer').value,
 mobile:$('mobile').value,
 address:$('address').value,
-
 items:[...document.querySelectorAll('.item')].map(r=>({
 desc:r.querySelector('.desc').value,
 qty:r.querySelector('.qty').value,
 rate:r.querySelector('.rate').value
 })),
-
 discount:$('discount').value,
 gstRate:$('gstRate').value,
 received:$('received').value,
@@ -634,7 +771,7 @@ return[];
 }
 }
 
-/* Save Invoice */
+/* SAVE */
 function saveInvoice(){
 if(!$('customer').value.trim()){
 alert('Please enter customer name.');
@@ -642,19 +779,23 @@ $('customer').focus();
 return;
 }
 
-const all=getAll();
 const v=data();
+const all=getAll();
 const i=all.findIndex(x=>x.no===v.no);
 
 if(i>=0)all[i]=v;
 else all.unshift(v);
 
-writeStore('apsInvoices',JSON.stringify(all));
-renderSaved();
-
-alert('Invoice saved in this browser. Please also save a PDF copy.');
+if(!writeStore('apsInvoices',JSON.stringify(all))){
+alert('Browser storage is unavailable. Please save a PDF copy.');
+return;
 }
 
+renderSaved();
+alert('Invoice saved successfully in this browser.');
+}
+
+/* SAFE TEXT */
 function escapeHtml(s){
 return String(s||'').replace(/[&<>"']/g,c=>({
 '&':'&amp;',
@@ -665,13 +806,13 @@ return String(s||'').replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
-/* Saved Invoice List */
+/* SAVED LIST */
 function renderSaved(){
 const all=getAll();
 
 $('savedList').innerHTML=all.length?
 all.map(x=>`
-<div>
+<div style="padding:8px 0;border-bottom:1px solid #24415f">
 ${escapeHtml(x.no)} ·
 ${escapeHtml(x.customer)} ·
 ${escapeHtml(x.date)}
@@ -688,7 +829,7 @@ loadInvoice(btn.dataset.open);
 });
 }
 
-/* Open Existing Invoice */
+/* LOAD */
 function loadInvoice(no){
 const x=getAll().find(v=>v.no===no);
 if(!x)return;
@@ -718,16 +859,16 @@ calculate();
 window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* New Invoice */
+/* NEW INVOICE */
 function newInvoice(){
 $('invoiceNo').value=nextNo();
-$('date').value=new Date().toISOString().slice(0,10);
+$('date').value=new Date().toLocaleDateString('en-CA');
 
 $('customer').value='';
 $('mobile').value='';
 $('address').value='';
-
 $('items').innerHTML='';
+
 addItem();
 
 $('discount').value=0;
@@ -740,7 +881,7 @@ $('notes').value='Thank you for choosing Ayaan Prime Solutions.';
 calculate();
 }
 
-/* WhatsApp Sharing */
+/* WHATSAPP */
 function shareWhatsApp(){
 const v=data();
 
@@ -751,28 +892,28 @@ return;
 }
 
 const lines=[
-`AYAAN PRIME SOLUTIONS`,
-`Professional Computer & IT Services`,
-`Invoice: ${v.no}`,
-`Customer: ${v.customer}`,
-`Mobile: ${v.mobile}`,
-`Date: ${v.date}`,
+'AYAAN PRIME SOLUTIONS',
+'Professional Computer & IT Services',
+'Invoice: '+v.no,
+'Customer: '+v.customer,
+'Mobile: '+v.mobile,
+'Date: '+v.date,
 '',
 'Services / Items:',
-...v.items.map(x=>
-`${x.desc} | Qty: ${x.qty} | Rate: ₹${x.rate}`
+...v.items.map((x,i)=>
+`${i+1}. ${x.desc} | Qty: ${x.qty} | Rate: ₹${x.rate}`
 ),
 '',
-`Subtotal: ${$('subtotal').textContent}`,
-`Discount: ${$('discountView').textContent}`,
-`GST: ${$('gstView').textContent}`,
-`Final Total: ${$('total').textContent}`,
-`Amount Received: ${$('receivedView').textContent}`,
-`Balance Due: ${$('balance').textContent}`,
-`Payment Status: ${v.status}`,
-`Payment Mode: ${v.mode}`,
+'Subtotal: '+$('subtotal').textContent,
+'Discount: '+$('discountView').textContent,
+'GST: '+$('gstView').textContent,
+'Final Total: '+$('total').textContent,
+'Amount Received: '+$('receivedView').textContent,
+'Balance Due: '+$('balance').textContent,
+'Payment Status: '+v.status,
+'Payment Mode: '+v.mode,
 '',
-`Notes: ${v.notes}`,
+'Notes: '+v.notes,
 '',
 'Thank you for choosing Ayaan Prime Solutions.'
 ];
@@ -783,7 +924,7 @@ window.open(
 );
 }
 
-/* Event Listeners */
+/* EVENTS */
 $('addItemBtn').addEventListener('click',()=>addItem());
 
 ['discount','gstRate','received'].forEach(id=>{
@@ -795,11 +936,12 @@ $('printBtn').addEventListener('click',()=>window.print());
 $('shareBtn').addEventListener('click',shareWhatsApp);
 $('newBtn').addEventListener('click',newInvoice);
 
-/* Start */
+/* START */
 newInvoice();
 renderSaved();
 
 })();
 </script>
+
 </body>
 </html>
