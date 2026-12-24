@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Ayaan Prime Solutions | Invoice Maker</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--line:#24415f;--cyan:#00c8f0;--text:#eef7ff;--muted:#a9bfd2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#050b16,#0b1d34);color:var(--text);font:15px Arial,sans-serif;padding:18px}
+.wrap{max-width:900px;margin:auto}.brand{text-align:center;padding:12px 8px 20px}.brand img{width:76px;height:76px;object-fit:contain}.brand h1{font-size:23px;margin:8px 0 4px}.brand p{color:var(--muted);margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #0003}
+h2{font-size:17px;color:var(--cyan);margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}input,textarea,select{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#071426;color:var(--text);font:inherit}textarea{min-height:70px;resize:vertical}
+.line{display:grid;grid-template-columns:1fr 85px 115px 38px;gap:8px;margin:9px 0;align-items:end}.line label{font-size:11px}.line button{height:40px}
+button{border:0;border-radius:8px;padding:11px 15px;background:var(--cyan);color:#041321;font-weight:700;cursor:pointer}button.secondary{background:#173652;color:var(--text);border:1px solid var(--line)}button.danger{background:#5b2532;color:white}
+.actions{display:flex;flex-wrap:wrap;gap:9px}.totals{max-width:360px;margin-left:auto}.totalrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}.grand{font-size:20px;font-weight:bold;color:var(--cyan)}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+#savedList button{margin:4px}
+@media(max-width:600px){body{padding:10px}.grid{grid-template-columns:1fr}.line{grid-template-columns:1fr 60px 88px 34px;gap:5px}.line input{padding:9px;font-size:13px}}
+@media print{body{background:white;color:#111;padding:0}.no-print{display:none!important}.panel{box-shadow:none;border:0;background:white;color:#111;padding:5px;margin:0}input,textarea,select{border:0;background:white;color:#111;padding:2px}.brand p,.small,label{color:#444}.brand img{width:65px;height:65px}h2{color:#07536b}.totalrow{border-color:#ccc}.grand{color:#07536b}#invoiceNo{font-weight:bold}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand">
+<img src="https://technicalaiayaan.github.io/My-online-store-/aps-logo-google.png" alt="Ayaan Prime Solutions logo" onerror="this.style.display='none'">
+<h1>AYAAN PRIME SOLUTIONS</h1><p>Professional Computer &amp; IT Services</p>
+</header>
+<div class="panel">
+<h2>Invoice Details</h2>
+<div class="grid">
+<div><label>Invoice Number</label><input id="invoiceNo" readonly></div>
+<div><label>Invoice Date</label><input id="date" type="date"></div>
+</div>
+</div>
+<div class="panel">
+<h2>Customer Details</h2>
+<div class="grid">
+<div><label>Customer Name *</label><input id="customer" placeholder="Customer full name"></div>
+<div><label>Mobile Number</label><input id="mobile" inputmode="tel" placeholder="Mobile number"></div>
+</div>
+<div style="margin-top:12px"><label>Address</label><textarea id="address" placeholder="Customer address"></textarea></div>
+</div>
+<div class="panel">
+<h2>Services / Items</h2>
+<div class="line" style="font-weight:bold;color:var(--muted)"><div>Description</div><div>Qty</div><div>Rate (₹)</div><div></div></div>
+<div id="items"></div>
+<div class="actions no-print"><button type="button" class="secondary" onclick="addItem()">+ Add Item</button></div>
+</div>
+<div class="panel">
+<h2>Payment &amp; Summary</h2>
+<div class="grid">
+<div><label>Discount (₹)</label><input id="discount" type="number" min="0" value="0" oninput="calculate()"></div>
+<div><label>Amount Received (₹)</label><input id="received" type="number" min="0" value="0" oninput="calculate()"></div>
+<div><label>Payment Status</label><select id="status"><option>Unpaid</option><option>Partially Paid</option><option>Paid</option></select></div>
+<div><label>Payment Mode</label><select id="mode"><option>Not received</option><option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Other</option></select></div>
+</div>
+<div class="totals">
+<div class="totalrow"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+<div class="totalrow"><span>Discount</span><strong id="discountView">₹0.00</strong></div>
+<div class="totalrow grand"><span>Total</span><strong id="total">₹0.00</strong></div>
+<div class="totalrow"><span>Received</span><strong id="receivedView">₹0.00</strong></div>
+<div class="totalrow"><span>Balance Due</span><strong id="balance">₹0.00</strong></div>
+</div>
+<div style="margin-top:12px"><label>Notes / Work details</label><textarea id="notes" placeholder="Thank you for choosing Ayaan Prime Solutions."></textarea></div>
+</div>
+<div class="panel no-print">
+<h2>Actions</h2>
+<div class="actions">
+<button onclick="saveInvoice()">Save Invoice</button>
+<button onclick="window.print()">Print / Save PDF</button>
+<button class="secondary" onclick="shareWhatsApp()">Share on WhatsApp</button>
+<button class="secondary" onclick="newInvoice()">New Invoice</button>
+</div>
+<p class="small">Saved invoices are stored only in this browser on this device. Download and keep PDF copies. Clearing browser data may remove saved records. This tool does not sync invoices to the cloud.</p>
+</div>
+<div class="panel no-print">
+<h2>Saved Invoices</h2><div id="savedList" class="small">No saved invoices yet.</div>
+</div>
+<footer class="small" style="text-align:center;padding:12px">Ayaan Prime Solutions · Thank you for your business.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function money(n){return '₹'+(Number(n)||0).toFixed(2)}
+function nextNo(){let n=Number(localStorage.getItem('apsInvoiceSeq')||0)+1;localStorage.setItem('apsInvoiceSeq',n);return 'APS-'+new Date().getFullYear()+'-'+String(n).padStart(4,'0')}
+function addItem(desc='',qty=1,rate=0){const d=document.createElement('div');d.className='line item';d.innerHTML='<div><label>Description</label><input class="desc" placeholder="Service or item"></div><div><label>Qty</label><input class="qty" type="number" min="1" value="1"></div><div><label>Rate (₹)</label><input class="rate" type="number" min="0" value="0"></div><div><button class="danger" type="button" aria-label="Remove" onclick="this.closest(\\'.item\\').remove();calculate()">×</button></div>';d.querySelector('.desc').value=desc;d.querySelector('.qty').value=qty;d.querySelector('.rate').value=rate;d.querySelectorAll('input').forEach(x=>x.addEventListener('input',calculate));$('items').appendChild(d);calculate()}
+function calculate(){let sub=0;document.querySelectorAll('.item').forEach(r=>sub+=(Number(r.querySelector('.qty').value)||0)*(Number(r.querySelector('.rate').value)||0));let dis=Math.max(0,Number($('discount').value)||0),tot=Math.max(0,sub-dis),rec=Math.max(0,Number($('received').value)||0);$('subtotal').textContent=money(sub);$('discountView').textContent=money(dis);$('total').textContent=money(tot);$('receivedView').textContent=money(rec);$('balance').textContent=money(Math.max(0,tot-rec));}
+function data(){return {no:$('invoiceNo').value,date:$('date').value,customer:$('customer').value,mobile:$('mobile').value,address:$('address').value,items:[...document.querySelectorAll('.item')].map(r=>({desc:r.querySelector('.desc').value,qty:r.querySelector('.qty').value,rate:r.querySelector('.rate').value})),discount:$('discount').value,received:$('received').value,status:$('status').value,mode:$('mode').value,notes:$('notes').value}}
+function saveInvoice(){if(!$('customer').value.trim()){alert('Please enter customer name.');return}let all=JSON.parse(localStorage.getItem('apsInvoices')||'[]'),v=data(),i=all.findIndex(x=>x.no===v.no);if(i>=0)all[i]=v;else all.unshift(v);localStorage.setItem('apsInvoices',JSON.stringify(all));renderSaved();alert('Invoice saved in this browser.')}
+function renderSaved(){let all=JSON.parse(localStorage.getItem('apsInvoices')||'[]');$('savedList').innerHTML=all.length?all.map(x=>`<div>${escapeHtml(x.no)} · ${escapeHtml(x.customer)} · ${escapeHtml(x.date)} <button class="secondary" onclick="loadInvoice('${x.no}')">Open</button></div>`).join(''):'No saved invoices yet.'}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadInvoice(no){let x=JSON.parse(localStorage.getItem('apsInvoices')||'[]').find(v=>v.no===no);if(!x)return;$('invoiceNo').value=x.no;$('date').value=x.date;$('customer').value=x.customer;$('mobile').value=x.mobile;$('address').value=x.address;$('items').innerHTML='';x.items.forEach(v=>addItem(v.desc,v.qty,v.rate));$('discount').value=x.discount;$('received').value=x.received;$('status').value=x.status;$('mode').value=x.mode;$('notes').value=x.notes;calculate();window.scrollTo({top:0,behavior:'smooth'})}
+function newInvoice(){$('invoiceNo').value=nextNo();$('date').value=new Date().toISOString().slice(0,10);$('customer').value='';$('mobile').value='';$('address').value='';$('items').innerHTML='';addItem();$('discount').value=0;$('received').value=0;$('status').value='Unpaid';$('mode').value='Not received';$('notes').value='Thank you for choosing Ayaan Prime Solutions.';calculate()}
+function shareWhatsApp(){let v=data();let lines=[`Invoice ${v.no}`,`Customer: ${v.customer}`,`Date: ${v.date}`,...v.items.map(x=>`${x.desc} (${x.qty} x ₹${x.rate})`),`Total: ${$('total').textContent}`,`Received: ${$('receivedView').textContent}`,`Balance: ${$('balance').textContent}`,'Ayaan Prime Solutions'];window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\\n')),'_blank')}
+newInvoice();renderSaved();
+</script>
+</body></html>
