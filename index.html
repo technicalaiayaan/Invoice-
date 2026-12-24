@@ -186,6 +186,15 @@ html,body{
   font-size:15.5px;font-weight:800;letter-spacing:2px;color:#eefaff;
   text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 10px rgba(34,227,255,.3);
 }
+
+/* MOBILE + DESKTOP RESPONSIVE SCALING */
+@media screen and (max-width:793px){
+  .stage{
+    overflow-x:hidden;
+    padding:10px 0 24px;
+  }
+}
+
 @media print{
   @page{size:A4;margin:0}
   html,body{margin:0!important;padding:0!important;background:#040d14!important}
@@ -193,8 +202,8 @@ html,body{
   .stage{padding:0!important;margin:0!important;overflow:visible!important}
   .sheet{
     width:210mm!important;height:280mm!important;
+    zoom:1!important;
     box-shadow:none!important;border:none!important;
-    page-break-inside:avoid;
   }
   .sheet::before{display:none!important}
 }
@@ -399,6 +408,26 @@ const sheet=document.getElementById("sheet");
 const STORAGE_KEY="APS_INVOICE_SAVED_V2";
 const originalHTML=sheet.innerHTML;
 
+// Responsive scaling: original design remains unchanged
+function fitInvoiceToScreen(){
+  if(window.matchMedia("print").matches){
+    sheet.style.zoom="1";
+    return;
+  }
+
+  const screenWidth=document.documentElement.clientWidth;
+  const scale=Math.min(1,screenWidth/794);
+
+  sheet.style.zoom=String(scale);
+}
+
+window.addEventListener("resize",fitInvoiceToScreen,{passive:true});
+window.addEventListener("orientationchange",fitInvoiceToScreen);
+window.addEventListener("beforeprint",()=>{
+  sheet.style.zoom="1";
+});
+window.addEventListener("afterprint",fitInvoiceToScreen);
+
 // Whitelist: only invoice/customer fields can be edited
 function editableFields(){
   return sheet.querySelectorAll(
@@ -518,6 +547,7 @@ function loadInvoice(){
 
   setEditMode(false);
   calc();
+  fitInvoiceToScreen();
 
   alert("Invoice loaded.");
 }
@@ -529,6 +559,7 @@ function newInvoice(){
 
   setEditMode(false);
   calc();
+  fitInvoiceToScreen();
 }
 
 async function downloadFullBleedPng(button){
@@ -540,10 +571,17 @@ async function downloadFullBleedPng(button){
   calc();
 
   const oldText=button.textContent;
+  const oldZoom=sheet.style.zoom;
+
   button.textContent="Preparing PNG...";
   button.disabled=true;
 
   try{
+    // Export at original size, not mobile scaled size
+    sheet.style.zoom="1";
+
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+
     const canvas=await html2canvas(sheet,{
       scale:2,
       backgroundColor:"#040d14",
@@ -564,6 +602,8 @@ async function downloadFullBleedPng(button){
     console.error(error);
 
   }finally{
+    sheet.style.zoom=oldZoom;
+    fitInvoiceToScreen();
     button.textContent=oldText;
     button.disabled=false;
   }
@@ -572,6 +612,7 @@ async function downloadFullBleedPng(button){
 // Initial state: invoice locked
 setEditMode(false);
 calc();
+fitInvoiceToScreen();
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
