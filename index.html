@@ -62,7 +62,6 @@
       overflow-x: auto;
     }
 
-    /* Exact 3:4 portrait proportion matching 1000002223_2.png */
     .sheet {
       position: relative;
       width: 794px;
@@ -88,7 +87,6 @@
       height: 100%;
     }
 
-    /* Header */
     .header {
       position: absolute;
       left: 34px;
@@ -183,7 +181,6 @@
       box-shadow: inset 0 0 0 1px rgba(34, 227, 255, 0.75);
     }
 
-    /* BILL TO & INVOICE INFO */
     .box-title {
       font-size: 21px;
       font-weight: 800;
@@ -216,7 +213,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Table */
     .table-layer {
       position: absolute;
       left: 48px;
@@ -272,7 +268,6 @@
       color: #46ecff;
     }
 
-    /* QR */
     .qr-area {
       position: absolute;
       left: 112px;
@@ -310,7 +305,6 @@
       object-fit: contain;
     }
 
-    /* Terms */
     .terms-area {
       position: absolute;
       left: 454px;
@@ -342,7 +336,6 @@
       color: #f2fbff;
     }
 
-    /* Footer */
     .footer-bar {
       position: absolute;
       left: 0;
@@ -358,11 +351,192 @@
       color: #eefaff;
     }
 
+    /* =========================================
+       APS FUTURISTIC 3D TRANSFORMER UPGRADE
+       Original layout and colours preserved
+    ========================================= */
+
+    .sheet {
+      isolation: isolate;
+      border: 1px solid rgba(76, 225, 255, 0.65);
+      box-shadow:
+        0 0 2px #22e3ff,
+        0 0 18px rgba(34, 227, 255, 0.22),
+        0 25px 65px rgba(0, 0, 0, 0.95),
+        inset 0 0 35px rgba(34, 227, 255, 0.07);
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,255,255,0.055),
+          transparent 22%,
+          transparent 75%,
+          rgba(34,227,255,0.045)
+        ),
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(34,227,255,0.10),
+          transparent 55%
+        );
+    }
+
+    .logo-box { perspective: 800px; }
+
+    .logo-box img {
+      transform: translateZ(15px);
+      filter:
+        drop-shadow(0 3px 2px rgba(0,0,0,0.9))
+        drop-shadow(0 0 8px rgba(34,227,255,0.65))
+        drop-shadow(0 0 20px rgba(34,227,255,0.30));
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .logo-box img:hover {
+      transform: translateY(-3px) scale(1.035);
+      filter:
+        drop-shadow(0 5px 3px #000)
+        drop-shadow(0 0 14px #22e3ff)
+        drop-shadow(0 0 28px rgba(34,227,255,0.65));
+    }
+
+    .brand-copy .name,
+    .inv-label {
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #d9f5ff 18%,
+        #80cce8 42%,
+        #eafaff 55%,
+        #397d9d 78%,
+        #c7f2ff 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 2px 1px #000)
+        drop-shadow(0 4px 3px rgba(0,0,0,0.85))
+        drop-shadow(0 0 12px rgba(34,227,255,0.38));
+    }
+
+    .brand-copy .sub {
+      text-shadow: 0 2px 1px #000, 0 0 12px rgba(34,227,255,0.35);
+    }
+
+    .brand-copy .tag1 {
+      box-shadow:
+        0 3px 8px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        0 0 10px rgba(34,227,255,0.12);
+    }
+
+    .brand-copy .tag2 {
+      text-shadow: 0 0 10px rgba(34,227,255,0.65);
+    }
+
+    .bill-to,
+    .inv-info {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.9);
+    }
+
+    .box-title {
+      text-shadow:
+        0 0 5px rgba(70,236,255,0.7),
+        0 2px 3px #000;
+    }
+
+    .t-head {
+      text-shadow: 0 0 9px rgba(34,227,255,0.4);
+    }
+
+    .t-row:not(.t-head) {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.9);
+    }
+
+    .total-cell,
+    .foot-val {
+      text-shadow:
+        0 0 9px rgba(34,227,255,0.65),
+        0 2px 3px #000;
+    }
+
+    .foot-lbl { text-shadow: 0 2px 3px #000; }
+
+    .qr-white {
+      border: 2px solid #c9f7ff;
+      box-shadow:
+        0 0 0 3px rgba(34,227,255,0.18),
+        0 0 14px rgba(34,227,255,0.5),
+        inset 0 0 8px rgba(0,0,0,0.25);
+    }
+
+    .qr-cap { text-shadow: 0 0 9px rgba(34,227,255,0.65); }
+
+    .terms-list { text-shadow: 0 1px 2px #000; }
+
+    .thanks {
+      text-shadow:
+        0 2px 2px #000,
+        0 0 12px rgba(34,227,255,0.55);
+    }
+
+    .footer-bar {
+      text-shadow:
+        0 2px 3px rgba(0,0,0,0.9),
+        0 0 10px rgba(34,227,255,0.3);
+    }
+
+    .toolbar {
+      background: linear-gradient(180deg, #102c40, #061522 55%, #030b12);
+      box-shadow:
+        0 5px 18px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.09);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn {
+      border-radius: 5px;
+      box-shadow:
+        0 4px 0 #07516a,
+        0 6px 12px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.25);
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 6px 0 #07516a,
+        0 9px 18px rgba(34,227,255,0.22);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #07516a;
+    }
+
+    .btn.primary {
+      box-shadow:
+        0 4px 0 #08748b,
+        0 0 15px rgba(34,227,255,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+
+    .editing [contenteditable="true"]:focus {
+      border-radius: 3px;
+      box-shadow:
+        inset 0 0 0 1px #22e3ff,
+        0 0 12px rgba(34,227,255,0.2);
+    }
+
     @media print {
-      @page {
-        size: auto;
-        margin: 0;
-      }
+      @page { size: auto; margin: 0; }
 
       html, body {
         margin: 0 !important;
@@ -370,9 +544,7 @@
         background: #040d14 !important;
       }
 
-      .toolbar {
-        display: none !important;
-      }
+      .toolbar { display: none !important; }
 
       .stage {
         padding: 0 !important;
@@ -384,7 +556,13 @@
         width: 100vw !important;
         height: 100vh !important;
         box-shadow: none !important;
+        border: none !important;
       }
+
+      .sheet::before { display: none !important; }
+
+      .btn,
+      .logo-box img { transition: none !important; }
     }
   </style>
 </head>
@@ -432,35 +610,30 @@
         <rect width="794" height="1058" fill="url(#bgMain)" />
         <rect width="794" height="1058" fill="url(#topGlow)" />
 
-        <!-- Circuit lines -->
         <g stroke="#28e4ff" stroke-opacity="0.32" fill="none" stroke-width="2">
           <path d="M460 54 H728 L794 120 V248 H714 L678 212 H520" />
           <path d="M0 755 H54 L106 807 V1012" />
           <path d="M794 805 H732 L688 849 V1015" />
         </g>
 
-        <!-- BILL TO HUD frame + side clamps -->
         <g filter="url(#neon)">
           <polygon points="74,224 334,224 358,248 358,364 334,388 74,388 50,364 50,248" fill="url(#panelFill)" stroke="#32e8ff" stroke-width="3" />
           <rect x="34" y="276" width="12" height="60" rx="3" fill="#2ee5ff" />
           <rect x="362" y="276" width="12" height="60" rx="3" fill="#2ee5ff" />
         </g>
 
-        <!-- INVOICE INFO HUD frame + side clamps -->
         <g filter="url(#neon)">
           <polygon points="460,224 720,224 744,248 744,364 720,388 460,388 436,364 436,248" fill="url(#panelFill)" stroke="#32e8ff" stroke-width="3" />
           <rect x="420" y="276" width="12" height="60" rx="3" fill="#2ee5ff" />
           <rect x="748" y="276" width="12" height="60" rx="3" fill="#2ee5ff" />
         </g>
 
-        <!-- Main Table HUD frame + stepped TOTAL AMOUNT -->
         <g filter="url(#neon)">
           <polygon points="74,432 720,432 744,456 744,716 720,740 656,740 656,784 446,784 432,740 74,740 50,716 50,456" fill="url(#panelFill)" stroke="#32e8ff" stroke-width="3" />
           <rect x="34" y="532" width="12" height="106" rx="3" fill="#2ee5ff" />
           <rect x="748" y="532" width="12" height="106" rx="3" fill="#2ee5ff" />
         </g>
 
-        <!-- Table grid lines -->
         <g stroke="#32e8ff" stroke-opacity="0.52" stroke-width="1.6">
           <line x1="50" y1="484" x2="744" y2="484" />
           <line x1="50" y1="536" x2="744" y2="536" />
@@ -473,17 +646,14 @@
           <line x1="656" y1="432" x2="656" y2="784" />
         </g>
 
-        <!-- QR HUD frame -->
         <g filter="url(#neon)">
           <polygon points="122,786 298,786 318,806 318,992 298,1012 122,1012 102,992 102,806" fill="url(#panelFill)" stroke="#32e8ff" stroke-width="2.8" />
         </g>
 
-        <!-- Terms HUD frame -->
         <g filter="url(#neon)">
           <polygon points="462,796 726,796 746,816 746,992 726,1012 462,1012 442,992 442,816" fill="url(#panelFill)" stroke="#32e8ff" stroke-width="2.8" />
         </g>
 
-        <!-- Edge-to-edge footer -->
         <rect x="0" y="1022" width="794" height="36" fill="url(#footGrad)" />
         <line x1="0" y1="1022" x2="794" y2="1022" stroke="#32e8ff" stroke-width="2" />
       </svg>
@@ -635,7 +805,6 @@
       });
     }
 
-    // Export exact edge-to-edge PNG from SVG + loaded logo/QR (avoids Android print white border)
     async function downloadFullBleedPng() {
       const svg = document.querySelector(".bg-svg");
       const serializer = new XMLSerializer();
@@ -667,12 +836,10 @@
 
       if (logoImg) ctx.drawImage(logoImg, 68, 66, 292, 292);
 
-      // Draw QR white box + image
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(298, 1658, 292, 292);
       if (qrImg) ctx.drawImage(qrImg, 310, 1670, 268, 268);
 
-      // Render editable text overlays onto PNG
       ctx.fillStyle = "#eefaff";
       ctx.font = "900 italic 112px 'Segoe UI', Arial, sans-serif";
       ctx.fillText(document.querySelector(".name").textContent.trim(), 382, 198);
