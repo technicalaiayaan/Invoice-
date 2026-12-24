@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice - Ayaan Prime Solutions</title>
+  <style>
+    :root {
+      --bg-dark: #06131c;
+      --panel-bg: rgba(9, 28, 40, 0.88);
+      --neon: #29d8ff;
+      --neon-soft: rgba(41, 216, 255, 0.35);
+      --text-main: #e9f8ff;
+      --text-muted: #9bc7db;
+      --border: #1eb7dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0d2b3e 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 12px;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      background: rgba(41, 216, 255, 0.14);
+      color: var(--neon);
+      border: 1px solid var(--neon);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .btn:hover {
+      background: var(--neon);
+      color: #041018;
+    }
+
+    .invoice-sheet {
+      width: 100%;
+      max-width: 860px;
+      background:
+        linear-gradient(135deg, rgba(41, 216, 255, 0.07) 0%, transparent 45%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(41, 216, 255, 0.03) 0px,
+          rgba(41, 216, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 48px
+        ),
+        #071924;
+      border: 2px solid var(--border);
+      box-shadow: 0 0 32px var(--neon-soft), inset 0 0 24px rgba(0, 0, 0, 0.65);
+      padding: 28px;
+      position: relative;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(41, 216, 255, 0.25);
+      padding-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid var(--neon);
+      box-shadow: 0 0 18px var(--neon-soft);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 26px;
+      color: #dff7ff;
+      background: radial-gradient(circle, #185b7a 0%, #071924 75%);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 34px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px var(--neon-soft);
+    }
+
+    .brand .sub {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--neon);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .brand .tagline {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .invoice-title {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: #d9f5ff;
+      text-shadow: 0 0 16px var(--neon-soft);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .tech-box {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--border);
+      clip-path: polygon(
+        16px 0, calc(100% - 16px) 0, 100% 16px,
+        100% calc(100% - 16px), calc(100% - 16px) 100%,
+        16px 100%, 0 calc(100% - 16px), 0 16px
+      );
+      padding: 16px 20px;
+      box-shadow: inset 0 0 16px rgba(41, 216, 255, 0.12);
+    }
+
+    .tech-box h2 {
+      font-size: 15px;
+      letter-spacing: 1.4px;
+      color: var(--neon);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .tech-box p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .table-wrap {
+      border: 1.5px solid var(--border);
+      background: var(--panel-bg);
+      margin-bottom: 22px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid rgba(41, 216, 255, 0.35);
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    th {
+      background: rgba(25, 130, 170, 0.32);
+      color: var(--neon);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+
+    th:nth-child(1), td:nth-child(1) { width: 70px; text-align: center; }
+    th:nth-child(3), th:nth-child(4), th:nth-child(5),
+    td:nth-child(3), td:nth-child(4), td:nth-child(5) {
+      width: 115px;
+      text-align: right;
+    }
+
+    td input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      text-align: right;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .total-row td {
+      background: rgba(25, 130, 170, 0.25);
+      font-weight: 800;
+      color: var(--neon);
+      font-size: 16px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .qr-box .label {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--neon);
+      font-weight: 700;
+    }
+
+    .qr-placeholder {
+      width: 132px;
+      height: 132px;
+      background: #ffffff;
+      padding: 8px;
+      border: 2px solid var(--neon);
+      display: grid;
+      place-items: center;
+      color: #06131c;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .terms-box ol {
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .thank-you {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ffffff;
+    }
+
+    .footer-bar {
+      background: linear-gradient(90deg, #0a354b, #14799e, #0a354b);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      border-top: 1px solid var(--neon);
+    }
+
+    @media (max-width: 700px) {
+      .header, .meta-grid, .bottom-grid {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .invoice-title { font-size: 30px; }
+    }
+
+    @media print {
+      body { background: #071924; padding: 0; }
+      .toolbar { display: none; }
+      .invoice-sheet { box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="invoice-sheet">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-badge">APS</div>
+        <div>
+          <h1>Ayaan</h1>
+          <div class="sub">Prime Solutions • Computer Repair &amp; Tech Services</div>
+          <div class="tagline">Your Trusted IT Partner</div>
+        </div>
+      </div>
+      <div class="invoice-title">INVOICE</div>
+    </header>
+
+    <section class="meta-grid">
+      <div class="tech-box">
+        <h2>Bill To</h2>
+        <p>
+          <strong>Name:</strong> Abhishek Sharma<br />
+          <strong>Mobile:</strong> +91 9990848975<br />
+          <strong>Address:</strong> D295/146 Bharat Vihar, Kakrola New Delhi 110078
+        </p>
+      </div>
+
+      <div class="tech-box">
+        <h2>Invoice Info</h2>
+        <p>
+          <strong>Invoice No:</strong> APS-2026-001<br />
+          <strong>Date:</strong> 24 Dec 2026<br />
+          <strong>Due Date:</strong> Due on Receipt<br />
+          <strong>Payment Mode:</strong> Cash / UPI
+        </p>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>S.No.</th>
+            <th>Service / Item Description</th>
+            <th>QTY</th>
+            <th>RATE</th>
+            <th>TOTAL</th>
+          </tr>
+        </thead>
+        <tbody id="invoice-rows">
+          <tr>
+            <td>1</td>
+            <td>Laptop Motherboard Repair &amp; Servicing</td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td class="row-total">0.00</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Operating System &amp; Software Installation</td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td class="row-total">0.00</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>SSD Upgrade &amp; Hardware Installation</td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td class="row-total">0.00</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Remote IT &amp; Technical Support</td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td class="row-total">0.00</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Home Visit Service Charge</td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td><input type="number" min="0" value="0" oninput="recalc()" /></td>
+            <td class="row-total">0.00</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="4" style="text-align: right;">TOTAL AMOUNT</td>
+            <td id="grand-total">₹0.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="tech-box qr-box">
+        <div class="label">Scan for Services &amp; Contact</div>
+        <div class="qr-placeholder">
+          Replace with<br />qr.png
+        </div>
+        <div class="label">Scan to Pay</div>
+      </div>
+
+      <div class="tech-box terms-box">
+        <h2>Terms &amp; Conditions</h2>
+        <ol>
+          <li>30 Days warranty on hardware repair.</li>
+          <li>No warranty on software / physical damage.</li>
+          <li>Subject to Delhi jurisdiction only.</li>
+          <li>Please verify items before acceptance.</li>
+        </ol>
+        <div class="thank-you">Thank You</div>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      Computer &amp; Laptop Repair • Windows &amp; Software • Remote IT Support
+    </footer>
+  </main>
+
+  <script>
+    function recalc() {
+      const rows = document.querySelectorAll("#invoice-rows tr:not(.total-row)");
+      let grand = 0;
+
+      rows.forEach((row) => {
+        const inputs = row.querySelectorAll("input");
+        if (inputs.length === 2) {
+          const qty = parseFloat(inputs[0].value) || 0;
+          const rate = parseFloat(inputs[1].value) || 0;
+          const total = qty * rate;
+          grand += total;
+          row.querySelector(".row-total").textContent = total.toFixed(2);
+        }
+      });
+
+      document.getElementById("grand-total").textContent = `₹${grand.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
