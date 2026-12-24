@@ -130,6 +130,7 @@ html,body{
 }
 .bill-to,.inv-info{text-shadow:0 1px 2px rgba(0,0,0,.9)}
 .kv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .table-layer{
   position:absolute;left:48px;top:432px;width:698px;height:356px;
   display:grid;grid-template-rows:52px repeat(5,52px) 44px;
@@ -148,34 +149,41 @@ html,body{
   font-variant-numeric:tabular-nums;
   text-shadow:0 0 9px rgba(34,227,255,.65),0 2px 3px #000;
 }
+
+/* FIXED SUBTOTAL ALIGNMENT */
 .foot-row{
-  display:grid;grid-template-columns:522px 86px 90px;
-  align-items:center;font-size:17px;font-weight:800;
+  display:grid;
+  grid-template-columns:608px 90px;
+  align-items:center;
+  font-size:17px;font-weight:800;
 }
 .foot-lbl{
-  text-align:right;padding-right:16px;letter-spacing:1.4px;color:#eefaff;
+  text-align:right;padding-right:16px;
+  letter-spacing:1.4px;color:#eefaff;
 }
 .foot-val{
   text-align:right;padding-right:12px;color:#46ecff;
   text-shadow:0 0 9px rgba(34,227,255,.65),0 2px 3px #000;
+  font-variant-numeric:tabular-nums;
 }
 
-/* QR + BUSINESS DETAILS PANEL */
+/* QR + BUSINESS DETAILS */
 .qr-area{
   position:absolute;left:112px;top:790px;width:196px;height:218px;
   display:flex;flex-direction:column;align-items:center;
   justify-content:flex-start;padding:3px 2px;
+  overflow:hidden;
 }
 .qr-cap{
   font-size:9.5px;font-weight:800;letter-spacing:.8px;
   color:#66f0ff;text-transform:uppercase;
   text-shadow:0 0 9px rgba(34,227,255,.65);
-  text-align:center;
+  text-align:center;line-height:12px;
 }
 .qr-white{
-  width:108px;height:108px;flex-shrink:0;
+  width:94px;height:94px;flex-shrink:0;
   background:linear-gradient(145deg,#fff,#d9f5ff);
-  padding:5px;margin:4px auto;
+  padding:5px;margin:3px auto;
   display:flex;align-items:center;justify-content:center;
   border:2px solid #c9f7ff;border-radius:3px;
   box-shadow:0 0 0 3px rgba(34,227,255,.18),
@@ -185,30 +193,34 @@ html,body{
 }
 .qr-white img{width:100%;height:100%;object-fit:contain}
 .business-details{
-  width:100%;margin-top:5px;padding:5px 7px 4px;
+  width:100%;min-width:0;margin-top:4px;padding:4px 6px 3px;
   border-top:1px solid rgba(50,232,255,.55);
   background:linear-gradient(180deg,rgba(13,66,88,.45),rgba(2,19,29,.25));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-  text-align:left;
+  text-align:left;overflow:hidden;
 }
 .business-title{
-  text-align:center;font-size:10px;font-weight:900;
+  text-align:center;font-size:9.5px;font-weight:900;
   letter-spacing:1px;color:#46ecff;margin-bottom:3px;
   text-shadow:0 0 6px rgba(34,227,255,.55);
 }
 .business-line{
-  font-size:9.2px;line-height:1.35;color:#e9f9ff;
-  white-space:normal;overflow-wrap:anywhere;
+  display:block;width:100%;min-width:0;
+  font-size:8.2px;line-height:1.28;color:#e9f9ff;
+  white-space:normal;overflow-wrap:anywhere;word-break:break-word;
   text-shadow:0 1px 2px #000;
 }
 .business-line strong{color:#80eaff}
 .business-line a{
+  display:inline;max-width:100%;
   color:#80eaff;text-decoration:none;
+  overflow-wrap:anywhere;word-break:break-word;
 }
 
 /* PAYMENT + TERMS */
 .terms-area{
   position:absolute;left:454px;top:803px;width:282px;height:204px;
+  overflow:hidden;
 }
 .payment-summary{
   margin:0 0 5px;padding:5px 8px 5px;
@@ -228,9 +240,11 @@ html,body{
   display:flex;justify-content:space-between;align-items:center;
   min-height:16px;font-size:12px;line-height:16px;
   color:#e9f9ff;text-shadow:0 1px 2px #000;
+  gap:8px;
 }
+.sum-label{min-width:0}
 .sum-value{
-  font-weight:800;color:#8cefff;
+  flex-shrink:0;font-weight:800;color:#8cefff;
   font-variant-numeric:tabular-nums;text-align:right;
 }
 .sum-value.editable-money{
@@ -451,7 +465,6 @@ html,body{
 
 <div class="foot-row">
 <div class="foot-lbl">SUBTOTAL</div>
-<div></div>
 <div class="foot-val" id="subtotalValue"></div>
 </div>
 </section>
@@ -468,7 +481,7 @@ html,body{
 <div class="business-line"><strong>Name:</strong> Abhishek Sharma</div>
 <div class="business-line"><strong>Mobile:</strong> 9990848975</div>
 <div class="business-line"><strong>Address:</strong> D 295/156, Bharat Vihar, Kakrola, New Delhi - 110078</div>
-<div class="business-line"><strong>Website:</strong> <a href="https://technicalaiayaan.github.io/My-online-store-/" target="_blank">technicalaiayaan.github.io/My-online-store-/</a></div>
+<div class="business-line"><strong>Website:</strong> <a href="https://technicalaiayaan.github.io/My-online-store-/" target="_blank" rel="noopener">technicalaiayaan.github.io/<wbr>My-online-store-/</a></div>
 </div>
 </section>
 
@@ -521,7 +534,7 @@ COMPUTER &amp; LAPTOP REPAIR · WINDOWS &amp; SOFTWARE · REMOTE IT SUPPORT
 
 <script>
 const sheet=document.getElementById("sheet");
-const STORAGE_KEY="APS_INVOICE_SAVED_V4";
+const STORAGE_KEY="APS_INVOICE_SAVED_V5";
 const originalHTML=sheet.innerHTML;
 
 function fitInvoiceToScreen(){
