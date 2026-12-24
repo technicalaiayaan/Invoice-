@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,47 +9,53 @@
 <style>
 :root{--bg:#071426;--panel:#0d2038;--line:#24415f;--cyan:#00c8f0;--text:#eef7ff;--muted:#a9bfd2}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(140deg,#050b16,#0b1d34);color:var(--text);font:15px Arial,sans-serif;padding:18px}
+body{margin:0;background:linear-gradient(140deg,#050b16,#0b1d34);color:var(--text);font: bold 15px Arial,sans-serif;padding:18px}
 .wrap{max-width:900px;margin:auto}
 .brand{text-align:center;padding:12px 8px 20px}
 .brand img{width:150px;height:150px;object-fit:contain;display:block;margin:0 auto 12px}
-.brand h1{font-size:23px;margin:8px 0 4px}
-.brand p{color:var(--muted);margin:0}
+.brand h1{font-size:23px;margin:8px 0 4px;font-weight:900}
+.brand p{color:var(--muted);margin:0;font-weight:700}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #0003}
-h2{font-size:17px;color:var(--cyan);margin:0 0 14px}
+h2{font-size:17px;color:var(--cyan);margin:0 0 14px;font-weight:900}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-input,textarea,select{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#071426;color:var(--text);font:inherit}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:800}
+input,textarea,select{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#071426;color:var(--text);font: bold 15px Arial,sans-serif}
 textarea{min-height:70px;resize:vertical}
-.line{display:grid;grid-template-columns:1fr 85px 115px 38px;gap:8px;margin:9px 0;align-items:end}
-.line label{font-size:11px}
+.line{display:grid;grid-template-columns:1fr 85px 115px 38px;gap:8px;margin:9px 0;align-items:end;font-weight:800}
+.line label{font-size:11px;font-weight:800}
 .line button{height:40px}
-button{border:0;border-radius:8px;padding:11px 15px;background:var(--cyan);color:#041321;font-weight:700;cursor:pointer;touch-action:manipulation}
-button.secondary{background:#173652;color:var(--text);border:1px solid var(--line)}
-button.danger{background:#5b2532;color:white}
+button{border:0;border-radius:8px;padding:11px 15px;background:var(--cyan);color:#041321;font-weight:900;cursor:pointer;touch-action:manipulation}
+button.secondary{background:#173652;color:var(--text);border:1px solid var(--line);font-weight:800}
+button.danger{background:#5b2532;color:white;font-weight:900}
 .actions{display:flex;flex-wrap:wrap;gap:9px}
 .totals{max-width:360px;margin-left:auto}
-.totalrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
-.grand{font-size:20px;font-weight:bold;color:var(--cyan)}
-.small{font-size:12px;color:var(--muted);line-height:1.5}
+.totalrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-weight:800}
+.totalrow strong{font-weight:900}
+.grand{font-size:20px;font-weight:900;color:var(--cyan)}
+.small{font-size:12px;color:var(--muted);line-height:1.5;font-weight:700}
 #savedList button{margin:4px}
+footer{font-weight:800}
 @media(max-width:600px){
 body{padding:10px}
 .grid{grid-template-columns:1fr}
 .line{grid-template-columns:minmax(0,1fr) 60px 88px 34px;gap:5px}
-.line input{padding:9px;font-size:13px}
+.line input{padding:9px;font-size:13px;font-weight:800}
 }
 @media print{
-body{background:white;color:#111;padding:0}
+body{background:white;color:#111;padding:0;font-weight:800}
 .no-print{display:none!important}
 .panel{box-shadow:none;border:0;background:white;color:#111;padding:5px;margin:0}
-input,textarea,select{border:0;background:white;color:#111;padding:2px}
-.brand p,.small,label{color:#444}
+input,textarea,select{border:0;background:white;color:#111;padding:2px;font-weight:800}
+.brand p,.small,label{color:#444;font-weight:800}
 .brand img{width:100px;height:100px}
-h2{color:#07536b}
-.totalrow{border-color:#ccc}
-.grand{color:#07536b}
-#invoiceNo{font-weight:bold}
+h2{color:#07536b;font-weight:900}
+.totalrow{border-color:#ccc;font-weight:800}
+.totalrow strong{font-weight:900}
+.grand{color:#07536b;font-weight:900}
+#invoiceNo{font-weight:900}
+.brand h1{font-weight:900}
+.line{font-weight:800}
+.line label{font-weight:800}
 }
 </style>
 </head>
@@ -80,7 +87,7 @@ h2{color:#07536b}
 
 <div class="panel">
 <h2>Services / Items</h2>
-<div class="line" style="font-weight:bold;color:var(--muted)">
+<div class="line" style="font-weight:900;color:var(--muted)">
 <div>Description</div><div>Qty</div><div>Rate (₹)</div><div></div>
 </div>
 <div id="items"></div>
