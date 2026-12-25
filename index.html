@@ -396,7 +396,8 @@ html,body{
 <div class="toolbar">
   <span><strong>Ayaan Prime Solutions</strong> — Professional Invoice</span>
   <div class="actions">
-    <button class="btn" type="button" onclick="toggleEdit()">Lock / Edit</button>
+    <button class="btn" type="button" id="addItemBtn" onclick="addItem()">+ Add Item</button>
+<button class="btn" type="button" id="removeItemBtn" onclick="removeItem()">− Remove Item</button>
     <button class="btn" type="button" onclick="saveInvoice()">Save Invoice</button>
     <button class="btn" type="button" onclick="loadInvoice()">Load Saved</button>
     <button class="btn" type="button" onclick="newInvoice()">New Invoice</button>
