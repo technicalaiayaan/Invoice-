@@ -66,11 +66,15 @@ html,body{
 }
 .layer{position:relative;z-index:2;width:100%;height:100%}
 
+/* HEADER - COMPACT AND CENTRED */
 .header{
-  position:absolute;left:34px;top:26px;right:34px;height:165px;
+  position:absolute;left:34px;top:22px;right:34px;height:150px;
   display:flex;align-items:center;justify-content:space-between;
 }
-.brand{display:flex;align-items:center;gap:12px}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  flex:1;min-width:0;
+}
 .logo-box{
   width:146px;height:146px;display:flex;align-items:center;
   justify-content:center;flex-shrink:0;perspective:800px;
@@ -82,8 +86,11 @@ html,body{
   drop-shadow(0 0 8px rgba(34,227,255,.65))
   drop-shadow(0 0 20px rgba(34,227,255,.30));
 }
+.brand-copy{
+  flex:1;min-width:0;text-align:center;
+}
 .brand-copy .name{
-  font-size:48px;line-height:.96;font-weight:900;font-style:italic;
+  font-size:42px;line-height:.96;font-weight:900;font-style:italic;
   letter-spacing:2px;
 }
 .brand-copy .name,.inv-label{
@@ -93,7 +100,7 @@ html,body{
   drop-shadow(0 0 12px rgba(34,227,255,.38));
 }
 .brand-copy .sub{
-  font-size:19px;font-weight:900;font-style:italic;
+  font-size:17px;font-weight:900;font-style:italic;
   letter-spacing:1.5px;color:#dff4ff;margin-top:3px;
   text-shadow:0 2px 1px #000,0 0 12px rgba(34,227,255,.35);
 }
@@ -111,7 +118,9 @@ html,body{
   color:#7eeeff;text-align:center;
 }
 .inv-label{
-  font-size:46px;font-weight:900;letter-spacing:3px;
+  font-size:36px;font-weight:900;letter-spacing:2px;
+  white-space:nowrap;flex-shrink:0;text-align:right;
+  margin-left:16px;
 }
 
 [contenteditable="true"]{outline:none}
@@ -162,7 +171,7 @@ html,body{
   text-shadow:0 0 9px rgba(34,227,255,.65),0 2px 3px #000;
 }
 
-/* PROFESSIONAL SUBTOTAL ALIGNMENT */
+/* SUBTOTAL */
 .foot-row{
   display:grid;grid-template-columns:608px 90px;
   align-items:center;font-size:17px;font-weight:900;
@@ -232,13 +241,13 @@ html,body{
   overflow-wrap:anywhere;word-break:break-word;
 }
 
-/* PAYMENT SUMMARY + TERMS */
+/* PAYMENT SUMMARY + TERMS - COMPACT FIT */
 .terms-area{
   position:absolute;left:454px;top:803px;width:282px;height:204px;
-  overflow:hidden;
+  overflow:visible;
 }
 .payment-summary{
-  margin:0 0 5px;padding:4px 8px 5px;
+  margin:0 0 3px;padding:3px 7px 3px;
   border:1px solid rgba(50,232,255,.52);
   border-radius:4px;
   background:linear-gradient(145deg,rgba(14,64,84,.72),rgba(2,18,28,.92));
@@ -247,13 +256,13 @@ html,body{
   inset 0 -2px 4px rgba(0,0,0,.35);
 }
 .summary-title{
-  text-align:center;font-size:12.5px;font-weight:900;
-  letter-spacing:1px;color:#46ecff;margin-bottom:3px;
+  text-align:center;font-size:11px;font-weight:900;
+  letter-spacing:1px;color:#46ecff;margin-bottom:2px;
   text-shadow:0 0 6px rgba(34,227,255,.5);
 }
 .sum-row{
   display:flex;justify-content:space-between;align-items:center;
-  min-height:14px;font-size:11.5px;line-height:14px;
+  min-height:12px;font-size:10.5px;line-height:12px;
   color:#e9f9ff;text-shadow:0 1px 2px #000;
   gap:8px;
 }
@@ -268,7 +277,7 @@ html,body{
 }
 .sum-value.editable-money::before{content:"₹"}
 .sum-row.grand{
-  margin:2px -3px;padding:2px 3px;
+  margin:1px -2px;padding:1px 2px;
   border-top:1px solid rgba(50,232,255,.38);
   border-bottom:1px solid rgba(50,232,255,.38);
   background:linear-gradient(90deg,rgba(34,227,255,.05),rgba(34,227,255,.16),rgba(34,227,255,.05));
@@ -285,31 +294,31 @@ html,body{
   letter-spacing:.6px;color:#46ecff;
 }
 .terms-heading{
-  text-align:center;font-size:12.5px;font-weight:900;
-  letter-spacing:1px;color:#46ecff;margin:3px 0;
+  text-align:center;font-size:11.5px;font-weight:900;
+  letter-spacing:1px;color:#46ecff;margin:2px 0;
   text-shadow:0 0 5px rgba(70,236,255,.5),0 2px 3px #000;
 }
 .terms-list{
-  margin:0;padding-left:17px;font-size:9.2px;
-  line-height:1.17;color:#e4f7ff;text-shadow:0 1px 2px #000;
+  margin:0;padding-left:15px;font-size:8.4px;
+  line-height:1.12;color:#e4f7ff;text-shadow:0 1px 2px #000;
 }
 .terms-bottom{
   display:flex;align-items:flex-end;justify-content:space-between;
-  gap:8px;margin-top:5px;
+  gap:6px;margin-top:3px;
 }
 .thanks{
-  font-size:14px;font-weight:900;letter-spacing:1.5px;
+  font-size:12px;font-weight:900;letter-spacing:1.2px;
   color:#f2fbff;white-space:nowrap;
   text-shadow:0 2px 2px #000,0 0 12px rgba(34,227,255,.55);
 }
 .signature{
-  width:126px;flex-shrink:0;text-align:center;
-  color:#c9f5ff;font-size:8px;letter-spacing:.5px;
+  width:116px;flex-shrink:0;text-align:center;
+  color:#c9f5ff;font-size:7.5px;letter-spacing:.5px;
   text-shadow:0 1px 2px #000;
 }
 .signature-line{
-  height:17px;border-bottom:1px solid rgba(126,238,255,.9);
-  margin-bottom:3px;
+  height:14px;border-bottom:1px solid rgba(126,238,255,.9);
+  margin-bottom:2px;
   box-shadow:0 2px 3px rgba(0,0,0,.35);
 }
 .signature-label{font-weight:700}
