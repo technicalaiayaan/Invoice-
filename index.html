@@ -41,6 +41,7 @@ html,body{
 }
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #07516a}
 .btn:disabled{opacity:.6;cursor:wait}
+
 .stage{
   display:flex;justify-content:center;
   padding:12px 0 36px;overflow-x:auto;
@@ -64,6 +65,7 @@ html,body{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 }
 .layer{position:relative;z-index:2;width:100%;height:100%}
+
 .header{
   position:absolute;left:34px;top:26px;right:34px;height:165px;
   display:flex;align-items:center;justify-content:space-between;
@@ -81,7 +83,7 @@ html,body{
   drop-shadow(0 0 20px rgba(34,227,255,.30));
 }
 .brand-copy .name{
-  font-size:56px;line-height:.92;font-weight:900;font-style:italic;
+  font-size:48px;line-height:.96;font-weight:900;font-style:italic;
   letter-spacing:2px;
 }
 .brand-copy .name,.inv-label{
@@ -91,8 +93,8 @@ html,body{
   drop-shadow(0 0 12px rgba(34,227,255,.38));
 }
 .brand-copy .sub{
-  font-size:21px;font-weight:900;font-style:italic;
-  letter-spacing:1.5px;color:#dff4ff;margin-top:2px;
+  font-size:19px;font-weight:900;font-style:italic;
+  letter-spacing:1.5px;color:#dff4ff;margin-top:3px;
   text-shadow:0 2px 1px #000,0 0 12px rgba(34,227,255,.35);
 }
 .brand-copy .tag1{
@@ -108,13 +110,17 @@ html,body{
   margin-top:3px;font-size:9.5px;letter-spacing:2.2px;
   color:#7eeeff;text-align:center;
 }
-.inv-label{font-size:58px;font-weight:900;letter-spacing:4px}
+.inv-label{
+  font-size:46px;font-weight:900;letter-spacing:3px;
+}
+
 [contenteditable="true"]{outline:none}
 .editing [contenteditable="true"]:hover,
 .editing [contenteditable="true"]:focus{
   background:rgba(34,227,255,.14);
   box-shadow:inset 0 0 0 1px rgba(34,227,255,.75);
 }
+
 .box-title{
   font-size:21px;font-weight:800;letter-spacing:1.5px;
   color:#46ecff;margin:0 0 8px;
@@ -139,8 +145,14 @@ html,body{
   display:grid;grid-template-columns:74px 374px 74px 86px 90px;
   align-items:center;font-size:16.5px;
 }
-.t-head{font-weight:800;letter-spacing:1px;color:#eefaff}
-.t-row:not(.t-head){text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.t-head{
+  font-weight:800;letter-spacing:1px;color:#eefaff;
+  text-shadow:0 2px 3px #000,0 0 8px rgba(34,227,255,.25);
+}
+.t-row:not(.t-head):not(.foot-row){
+  text-shadow:0 1px 2px rgba(0,0,0,.9);
+  border-bottom:1px solid rgba(50,232,255,.12);
+}
 .center{text-align:center}
 .left{text-align:left;padding-left:16px}
 .right{text-align:right;padding-right:12px;font-variant-numeric:tabular-nums}
@@ -150,12 +162,14 @@ html,body{
   text-shadow:0 0 9px rgba(34,227,255,.65),0 2px 3px #000;
 }
 
-/* FIXED SUBTOTAL ALIGNMENT */
+/* PROFESSIONAL SUBTOTAL ALIGNMENT */
 .foot-row{
-  display:grid;
-  grid-template-columns:608px 90px;
-  align-items:center;
-  font-size:17px;font-weight:800;
+  display:grid;grid-template-columns:608px 90px;
+  align-items:center;font-size:17px;font-weight:900;
+  background:linear-gradient(90deg,rgba(9,63,83,.12),rgba(34,227,255,.12));
+  border-top:1px solid rgba(50,232,255,.65);
+  border-bottom:1px solid rgba(50,232,255,.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
 }
 .foot-lbl{
   text-align:right;padding-right:16px;
@@ -194,9 +208,10 @@ html,body{
 .qr-white img{width:100%;height:100%;object-fit:contain}
 .business-details{
   width:100%;min-width:0;margin-top:4px;padding:4px 6px 3px;
-  border-top:1px solid rgba(50,232,255,.55);
-  background:linear-gradient(180deg,rgba(13,66,88,.45),rgba(2,19,29,.25));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  border-top:1px solid rgba(50,232,255,.65);
+  background:linear-gradient(180deg,rgba(13,66,88,.55),rgba(2,19,29,.35));
+  box-shadow:0 2px 5px rgba(0,0,0,.25),
+  inset 0 1px 0 rgba(255,255,255,.12);
   text-align:left;overflow:hidden;
 }
 .business-title{
@@ -217,28 +232,28 @@ html,body{
   overflow-wrap:anywhere;word-break:break-word;
 }
 
-/* PAYMENT + TERMS */
+/* PAYMENT SUMMARY + TERMS */
 .terms-area{
   position:absolute;left:454px;top:803px;width:282px;height:204px;
   overflow:hidden;
 }
 .payment-summary{
-  margin:0 0 5px;padding:5px 8px 5px;
-  border:1px solid rgba(50,232,255,.4);
+  margin:0 0 5px;padding:4px 8px 5px;
+  border:1px solid rgba(50,232,255,.52);
   border-radius:4px;
-  background:linear-gradient(145deg,rgba(14,64,84,.65),rgba(2,18,28,.88));
+  background:linear-gradient(145deg,rgba(14,64,84,.72),rgba(2,18,28,.92));
   box-shadow:0 4px 9px rgba(0,0,0,.45),
-  inset 0 1px 0 rgba(255,255,255,.12),
+  inset 0 1px 0 rgba(255,255,255,.14),
   inset 0 -2px 4px rgba(0,0,0,.35);
 }
 .summary-title{
-  text-align:center;font-size:13px;font-weight:900;
+  text-align:center;font-size:12.5px;font-weight:900;
   letter-spacing:1px;color:#46ecff;margin-bottom:3px;
   text-shadow:0 0 6px rgba(34,227,255,.5);
 }
 .sum-row{
   display:flex;justify-content:space-between;align-items:center;
-  min-height:16px;font-size:12px;line-height:16px;
+  min-height:14px;font-size:11.5px;line-height:14px;
   color:#e9f9ff;text-shadow:0 1px 2px #000;
   gap:8px;
 }
@@ -252,6 +267,12 @@ html,body{
   border-bottom:1px dashed rgba(90,230,255,.5);
 }
 .sum-value.editable-money::before{content:"₹"}
+.sum-row.grand{
+  margin:2px -3px;padding:2px 3px;
+  border-top:1px solid rgba(50,232,255,.38);
+  border-bottom:1px solid rgba(50,232,255,.38);
+  background:linear-gradient(90deg,rgba(34,227,255,.05),rgba(34,227,255,.16),rgba(34,227,255,.05));
+}
 .sum-row.grand .sum-label,
 .sum-row.grand .sum-value{
   color:#46ecff;font-weight:900;
@@ -264,19 +285,35 @@ html,body{
   letter-spacing:.6px;color:#46ecff;
 }
 .terms-heading{
-  text-align:center;font-size:13px;font-weight:900;
+  text-align:center;font-size:12.5px;font-weight:900;
   letter-spacing:1px;color:#46ecff;margin:3px 0;
   text-shadow:0 0 5px rgba(70,236,255,.5),0 2px 3px #000;
 }
 .terms-list{
-  margin:0;padding-left:17px;font-size:10.2px;
-  line-height:1.2;color:#e4f7ff;text-shadow:0 1px 2px #000;
+  margin:0;padding-left:17px;font-size:9.2px;
+  line-height:1.17;color:#e4f7ff;text-shadow:0 1px 2px #000;
+}
+.terms-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:8px;margin-top:5px;
 }
 .thanks{
-  margin-top:4px;text-align:center;font-size:17px;
-  font-weight:900;letter-spacing:2px;color:#f2fbff;
+  font-size:14px;font-weight:900;letter-spacing:1.5px;
+  color:#f2fbff;white-space:nowrap;
   text-shadow:0 2px 2px #000,0 0 12px rgba(34,227,255,.55);
 }
+.signature{
+  width:126px;flex-shrink:0;text-align:center;
+  color:#c9f5ff;font-size:8px;letter-spacing:.5px;
+  text-shadow:0 1px 2px #000;
+}
+.signature-line{
+  height:17px;border-bottom:1px solid rgba(126,238,255,.9);
+  margin-bottom:3px;
+  box-shadow:0 2px 3px rgba(0,0,0,.35);
+}
+.signature-label{font-weight:700}
+
 .footer-bar{
   position:absolute;left:0;right:0;bottom:0;height:36px;
   display:flex;align-items:center;justify-content:center;
@@ -288,14 +325,32 @@ html,body{
 @media screen and (max-width:793px){
   .stage{overflow-x:hidden;padding:10px 0 24px}
 }
+
+/* A4 PRINT / PDF */
 @media print{
-  @page{size:A4;margin:0}
-  html,body{margin:0!important;padding:0!important;background:#040d14!important}
+  @page{size:A4 portrait;margin:0}
+  html,body{
+    margin:0!important;padding:0!important;
+    width:210mm!important;height:297mm!important;
+    background:#040d14!important;
+    overflow:hidden!important;
+  }
   .toolbar{display:none!important}
-  .stage{padding:0!important;margin:0!important;overflow:visible!important}
+  .stage{
+    display:flex!important;
+    justify-content:center!important;
+    align-items:center!important;
+    width:210mm!important;height:297mm!important;
+    padding:0!important;margin:0!important;
+    overflow:hidden!important;
+  }
   .sheet{
     width:210mm!important;height:280mm!important;
-    zoom:1!important;box-shadow:none!important;border:none!important;
+    flex:none!important;zoom:1!important;
+    margin:0!important;
+    box-shadow:none!important;
+    border:none!important;
+    transform:none!important;
   }
   .sheet::before{display:none!important}
 }
@@ -522,7 +577,14 @@ html,body{
 <li>Subject to Delhi jurisdiction only.</li>
 <li>Please verify items before acceptance.</li>
 </ol>
+
+<div class="terms-bottom">
 <div class="thanks" contenteditable="true">THANK YOU</div>
+<div class="signature">
+<div class="signature-line"></div>
+<div class="signature-label">AUTHORIZED SIGNATURE</div>
+</div>
+</div>
 </section>
 
 <footer class="footer-bar" contenteditable="true">
@@ -534,7 +596,7 @@ COMPUTER &amp; LAPTOP REPAIR · WINDOWS &amp; SOFTWARE · REMOTE IT SUPPORT
 
 <script>
 const sheet=document.getElementById("sheet");
-const STORAGE_KEY="APS_INVOICE_SAVED_V5";
+const STORAGE_KEY="APS_INVOICE_SAVED_V6";
 const originalHTML=sheet.innerHTML;
 
 function fitInvoiceToScreen(){
