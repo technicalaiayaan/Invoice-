@@ -146,6 +146,28 @@ html,body{
 .bill-to,.inv-info{text-shadow:0 1px 2px rgba(0,0,0,.9)}
 .kv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* PAYMENT MODE SELECT */
+.payment-mode-row{
+  display:flex;align-items:center;gap:5px;
+  white-space:nowrap;
+}
+.payment-mode-select{
+  width:105px;padding:3px 5px;
+  color:#e9f9ff;background:linear-gradient(180deg,#16435a,#092638);
+  border:1px solid rgba(34,227,255,.7);
+  border-radius:4px;font:inherit;font-size:14px;
+  outline:none;
+}
+.payment-mode-select:disabled{
+  opacity:1;color:#e9f9ff;
+  -webkit-appearance:none;appearance:none;
+  border-color:transparent;background:transparent;
+  padding-left:0;
+}
+.payment-mode-select option{
+  color:#e9f9ff;background:#092638;
+}
+
 .table-layer{
   position:absolute;left:48px;top:432px;width:698px;height:356px;
   display:grid;grid-template-rows:52px repeat(5,52px) 44px;
@@ -362,6 +384,10 @@ html,body{
     transform:none!important;
   }
   .sheet::before{display:none!important}
+  .payment-mode-select:disabled{
+    -webkit-appearance:none!important;
+    appearance:none!important;
+  }
 }
 </style>
 </head>
@@ -468,10 +494,10 @@ html,body{
 
 <section class="bill-to">
 <h2 class="box-title">BILL TO</h2>
-<div class="kv" contenteditable="true">Name: Abhishek Sharma</div>
-<div class="kv" contenteditable="true">Mobile: 9990848975</div>
-<div class="kv" contenteditable="true">Address: D 295/46 Bharat Vihar</div>
-<div class="kv" contenteditable="true">Kakrola, New Delhi - 110078</div>
+<div class="kv" contenteditable="true">Name:</div>
+<div class="kv" contenteditable="true">Mobile:</div>
+<div class="kv" contenteditable="true">Address:</div>
+<div class="kv" contenteditable="true">City / PIN Code:</div>
 </section>
 
 <section class="inv-info">
@@ -479,7 +505,14 @@ html,body{
 <div class="kv" contenteditable="true">Invoice No: APS-2026-001</div>
 <div class="kv" contenteditable="true">Date: 25 Dec 2026</div>
 <div class="kv" contenteditable="true">Due Date: Due on Receipt</div>
-<div class="kv" contenteditable="true">Payment Mode: Cash / UPI</div>
+<div class="kv payment-mode-row">
+  <span>Payment Mode:</span>
+  <select class="payment-mode-select" id="paymentMode" disabled
+    onchange="syncPaymentModeSelection()">
+    <option value="Cash" selected>Cash</option>
+    <option value="UPI">UPI</option>
+  </select>
+</div>
 </section>
 
 <section class="table-layer" id="tableRows">
@@ -626,7 +659,7 @@ window.addEventListener("afterprint",fitInvoiceToScreen);
 function editableFields(){
   return sheet.querySelectorAll(
     ".bill-to .kv, " +
-    ".inv-info .kv, " +
+    ".inv-info .kv:not(.payment-mode-row), " +
     "#tableRows .t-row:not(.t-head):not(.foot-row) .left, " +
     "#tableRows .t-row:not(.t-head):not(.foot-row) .qty, " +
     "#tableRows .t-row:not(.t-head):not(.foot-row) .rate, " +
@@ -643,6 +676,20 @@ function setEditMode(enabled){
 
   editableFields().forEach(el=>{
     el.contentEditable=enabled?"true":"false";
+  });
+
+  const paymentMode=sheet.querySelector("#paymentMode");
+  if(paymentMode){
+    paymentMode.disabled=!enabled;
+  }
+}
+
+function syncPaymentModeSelection(){
+  const paymentMode=sheet.querySelector("#paymentMode");
+  if(!paymentMode)return;
+
+  Array.from(paymentMode.options).forEach(option=>{
+    option.selected=(option.value===paymentMode.value);
   });
 }
 
@@ -728,6 +775,7 @@ function getSaved(){
 
 function saveInvoice(){
   calc();
+  syncPaymentModeSelection();
 
   const saved=getSaved();
   const invoiceNo=[...sheet.querySelectorAll(".inv-info .kv")][0]?.innerText||"Invoice";
@@ -776,6 +824,7 @@ function loadInvoice(){
 
   sheet.innerHTML=saved[index].html;
   setEditMode(false);
+  syncPaymentModeSelection();
   calc();
   fitInvoiceToScreen();
 
@@ -787,6 +836,7 @@ function newInvoice(){
 
   sheet.innerHTML=originalHTML;
   setEditMode(false);
+  syncPaymentModeSelection();
   calc();
   fitInvoiceToScreen();
 }
@@ -798,6 +848,7 @@ async function downloadFullBleedPng(button){
   }
 
   calc();
+  syncPaymentModeSelection();
 
   const oldText=button.textContent;
   const oldZoom=sheet.style.zoom;
@@ -837,6 +888,7 @@ async function downloadFullBleedPng(button){
 }
 
 setEditMode(false);
+syncPaymentModeSelection();
 calc();
 fitInvoiceToScreen();
 </script>
